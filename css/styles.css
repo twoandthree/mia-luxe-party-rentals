@@ -8,6 +8,32 @@
   --accent-gold-hover: #9e6f1e;
   --accent-pink: #d94b8c;
   --border-soft: #eedbe0;
+
+  /* Editorial Neumorphic Button Tokens */
+  --btn-neu-surface: linear-gradient(145deg, #fff6f9, #f9e4ea);
+  --btn-neu-surface-hover: linear-gradient(145deg, #ffeef3, #f3d6de);
+  --btn-neu-text: var(--text-main);
+  --btn-neu-accent: var(--accent-gold);
+  --btn-neu-border: rgba(184, 132, 40, 0.28);
+  --btn-neu-font-size: clamp(0.9375rem, 0.25vw + 0.88rem, 1.0625rem);
+  --btn-neu-pad-y: 0.78em;
+  --btn-neu-pad-x: 1.75em;
+  --btn-neu-gap: 0.55em;
+  --btn-neu-radius: 0.75em;
+  --btn-neu-shadow-raised:
+    0.3em 0.3em 0.75em rgba(186, 145, 156, 0.26),
+    -0.3em -0.3em 0.75em rgba(255, 255, 255, 0.95),
+    inset 0 0.0625em 0 rgba(255, 255, 255, 0.9);
+  --btn-neu-shadow-hover:
+    0.4em 0.4em 0.95em rgba(186, 145, 156, 0.34),
+    -0.4em -0.4em 0.95em rgba(255, 255, 255, 1),
+    inset 0 0.0625em 0 rgba(255, 255, 255, 0.95);
+  --btn-neu-shadow-pressed:
+    inset 0.22em 0.22em 0.5em rgba(186, 145, 156, 0.32),
+    inset -0.22em -0.22em 0.5em rgba(255, 255, 255, 0.85);
+  --btn-neu-lift: -0.08em;
+  --btn-neu-press: 0.04em;
+  --btn-neu-transition: 0.22s ease;
 }
 
 *,
@@ -48,13 +74,6 @@ body {
   border-radius: 15px;
 }
 
-.service-note {
-  margin: 0 0 0.75rem;
-  font-size: clamp(0.875rem, 0.4vw + 0.78rem, 1.05rem);
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-
 /* Location eyebrow / kicker */
 .service-kicker {
   margin: 0 0 0.45rem;
@@ -85,22 +104,62 @@ body {
   color: var(--text-muted);
 }
 
+/* Clean Editorial Neumorphic CTA Button (works on <button class="btn-book"> or <a class="btn-book">) */
 .btn-book {
-  display: inline-block;
-  padding: 0.7rem 1.5rem;
-  background-color: var(--accent-gold);
-  color: #ffffff;
-  font-size: clamp(0.9375rem, 0.25vw + 0.88rem, 1.0625rem);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-neu-gap);
+  padding: var(--btn-neu-pad-y) var(--btn-neu-pad-x);
+  background: var(--btn-neu-surface);
+  color: var(--btn-neu-text);
+  font-family: inherit;
+  font-size: var(--btn-neu-font-size);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
-  border-radius: 999px;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  border: 0.0625em solid var(--btn-neu-border);
+  border-radius: var(--btn-neu-radius);
+  box-shadow: var(--btn-neu-shadow-raised);
+  transition:
+    background var(--btn-neu-transition),
+    color var(--btn-neu-transition),
+    border-color var(--btn-neu-transition),
+    box-shadow var(--btn-neu-transition),
+    transform var(--btn-neu-transition);
+}
+
+.btn-book::after {
+  content: "→";
+  color: var(--btn-neu-accent);
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform var(--btn-neu-transition);
 }
 
 .btn-book:hover {
-  background-color: var(--accent-gold-hover);
-  transform: translateY(-1px);
+  background: var(--btn-neu-surface-hover);
+  color: var(--btn-neu-accent);
+  border-color: var(--btn-neu-accent);
+  box-shadow: var(--btn-neu-shadow-hover);
+  transform: translateY(var(--btn-neu-lift));
+}
+
+.btn-book:hover::after {
+  transform: translateX(0.25em);
+}
+
+.btn-book:active {
+  box-shadow: var(--btn-neu-shadow-pressed);
+  transform: translateY(var(--btn-neu-press));
+}
+
+.btn-book:focus-visible {
+  outline: 0.125em solid var(--btn-neu-accent);
+  outline-offset: 0.2em;
 }
 
 /* Navigation bar */
