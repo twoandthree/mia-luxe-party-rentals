@@ -34,6 +34,15 @@
   --btn-neu-lift: -0.08em;
   --btn-neu-press: 0.04em;
   --btn-neu-transition: 0.22s ease;
+ 
+  /* Launch note palette*/
+  --launch-note-size: clamp(0.875rem, 0.35vw + 0.8rem, 1rem);
+  --launch-note-line-height: 1.45;
+  --launch-note-margin: 0 0 1.15rem;
+  --launch-note-color: var(--text-muted);
+  --launch-label-color: var(--text-main);
+  --launch-highlight-color: var(--accent-gold);
+  --launch-highlight-weight: 700;
 }
 
 *,
@@ -103,7 +112,26 @@ body {
   line-height: 1.45;
   color: var(--text-muted);
 }
+.launch-note {
+  margin: 0 auto 1.15rem;
+  max-width: 48ch;
+  font-size: var(--launch-note-size);
+  line-height: var(--launch-note-line-height);
+  color: var(--launch-note-color);
+  text-align: center;
+  text-wrap: balance;
+}
 
+.launch-note .launch-label {
+  color: var(--accent-pink);
+  font-weight: var(--launch-highlight-weight);
+  letter-spacing: 0.02em;
+}
+
+.launch-note .launch-highlight {
+  color: var(--launch-highlight-color);
+  font-weight: var(--launch-highlight-weight);
+}
 /* Clean Editorial Neumorphic CTA Button (works on <button class="btn-book"> or <a class="btn-book">) */
 .btn-book {
   display: inline-flex;
@@ -330,7 +358,16 @@ body {
     margin: 0 auto;
     padding: 1.25rem 2rem;
   }
+  .header-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
 
+  .launch-note {
+    margin: 0 0 1.15rem;
+    text-align: right;
+  }
   .brand-logo {
     max-width: 420px;
   }
