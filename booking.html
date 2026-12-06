@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Rental | Mia Luxe Party Rentals</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/availability-picker.css">
+</head>
+<body>
+
+  <!-- Shared Site Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="brand-link" aria-label="Mia Luxe Party Rentals Home">
+        <img src="assets/mia-luxe-logo.png" alt="Mia Luxe Party Rentals" class="brand-logo">
+      </a>
+      <div class="header-cta">
+        <p class="service-kicker">Tucson, AZ &bull; Party Rentals</p>
+        <h1 class="service-headline">Build your custom party rental package.</h1>
+        <p class="service-note">Select your items, customize add-ons, and reserve your event date.</p>
+      </div>
+    </div>
+
+    <!-- <nav class="main-nav" aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#rentals">Rentals</a></li>
+        <li><a href="booking.html" aria-current="page">Book Now</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav> -->
+  </header>
+
+  <main class="page-stack booking-layout">
+
+    <!-- Step 1: Event Date & Time Selection -->
+    <section class="content-block schedule-block" aria-labelledby="schedule-heading">
+      <div class="section-header">
+        <span class="step-badge">Step 1</span>
+        <h2 id="schedule-heading">Choose Your Date &amp; Start Time</h2>
+        <p class="section-subtext">
+          Choose your date. <strong>Sundays are standard</strong>, and <strong>other days are special requests</strong> (<strong>10:00 AM &ndash; 8:00 PM</strong>), from <strong>7 days</strong> up to <strong>6 months</strong> in advance. All rentals include a 2-hour minimum.
+        </p>
+      </div>
+
+      <div class="schedule-controls">
+        <div class="field-group">
+          <div id="mlp-picker"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="special-requests">Special requests (optional)</label>
+          <textarea id="special-requests" name="special_requests" maxlength="1000" rows="3" placeholder="Different hours, setup needs, anything we should know"></textarea>
+        </div>
+      </div>
+
+      <div class="event-window-banner" id="event-window-banner" aria-live="polite">
+        <span class="window-label">Estimated Event Window:</span>
+        <strong id="calculated-window">Select a date &amp; start time</strong>
+      </div>
+    </section>
+
+    <!-- Step 2: Rental Catalog Sections -->
+    <form id="rental-booking-form" novalidate>
+
+      <!-- ============================================================
+           SECTION 1: SLIME BAR (Max Quantity: 1)
+           ============================================================ -->
+    <section class="content-block catalog-section" aria-labelledby="slime-bar-heading" data-section="slime-bar" data-max-qty="1">
+        <div class="section-header">
+          <span class="step-badge">Section 1 of 4</span>
+          <h2 id="slime-bar-heading">Slime Bar</h2>
+          <p class="section-subtext">Interactive hosted slime station (2-hour base, up to 4 hours max &bull; Limit 1 per event).</p>
+          <p class="section-inclusions" aria-label="Included with Slime Bar">
+            <span class="inclusions-label">Includes:</span>
+            <span>Slime cart</span>
+            <span>Premade slime</span>
+            <span>Four colors</span>
+            <span>Mix-in charms</span>
+            <span>8oz individual container</span>
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="neu-card" data-item-key="slime-bar" data-parent-id="DFHQMGX5DHBGPFRVWALZLGE3" data-max-hours="4">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-slime-bar">
+              <img src="assets/slime-cart-zoom.jpeg" alt="Mia Luxe Slime Bar setup" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>Slime Bar</h3>
+                  <span class="price-pill">From $175</span>
+                </div>
+                <p class="card-meta">2&ndash;4 hrs &bull; 4 package sizes available</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-slime-bar" hidden>
+              <div class="drawer-inner">
+                <!-- Tier Selection -->
+                <div class="field-group">
+                  <label for="slime-tier">Package Tier (2 Hours Included)</label>
+                  <select id="slime-tier" name="slime_tier">
+                    <option value="VIRT45TXDHO42DAFBKF25BF4" data-price="175.00" data-label="Mini Slime Bar (up to 10 children, 2 hrs)">
+                      Mini &mdash; Up to 10 children ($175.00)
+                    </option>
+                    <option value="TUW7OTUNNWO5YB6J3JQGQZR6" data-price="225.00" data-label="Signature Slime Bar (up to 15 children, 2 hrs)">
+                      Signature &mdash; Up to 15 children ($225.00)
+                    </option>
+                    <option value="CPZILJE3XYKK5IOAJFFU5WU7" data-price="275.00" data-label="Luxe Slime Bar (up to 20 children, 2 hrs)">
+                      Luxe &mdash; Up to 20 children ($275.00)
+                    </option>
+                    <option value="UY2NGHEPAPLRZK4DIJG7E3V5" data-price="325.00" data-label="Ultimate Slime Bar (up to 25 children, 2 hrs)">
+                      Ultimate &mdash; Up to 25 children ($325.00)
+                    </option>
+                  </select>
+                </div>
+
+                <!-- Extra Time (4-hr max) -->
+                <div class="field-group">
+                  <label for="slime-extra-time">Duration / Extra Time</label>
+                  <select id="slime-extra-time" name="slime_extra_time" data-addon-set="G3JMH6WZFDCUDTX6WA2CX5CW">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="W64P4WM7UQEOJEOWLJXRCMQU" data-price="50.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$50.00</option>
+                    <option value="YWIXLNK45AWO64A7MHZIGCOU" data-price="100.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$100.00</option>
+                  </select>
+                </div>
+
+                <!-- Additional Child Add-on -->
+                <div class="field-group">
+                  <label for="slime-extra-children">Additional Children ($10.00 each)</label>
+                  <div class="stepper-control">
+                    <button type="button" class="stepper-btn" data-action="decrement" data-target="slime-extra-children" aria-label="Decrease additional children">&minus;</button>
+                    <input type="number" id="slime-extra-children" name="slime_extra_children" value="0" min="0" max="4" readonly data-choice-id="ZMZU7BO3S4N65MWP42TTOH77" data-unit-price="10.00">
+                    <button type="button" class="stepper-btn" data-action="increment" data-target="slime-extra-children" aria-label="Increase additional children">+</button>
+                  </div>
+                  <!-- Higher Headcount Request (shown when Ultimate reaches the 100-child cap) -->
+                  <div class="field-group" id="slime-higher-headcount-group" hidden>
+                    <label for="slime-higher-headcount-request">
+                      Need more than 100 children? Request approval for a higher headcount
+                    </label>
+                    <textarea
+                      id="slime-higher-headcount-request"
+                      name="slime_higher_headcount_request"
+                      rows="2"
+                      maxlength="500"
+                      placeholder="Enter desired child count and event details for Sheila to review"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="slime-bar">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="slime-bar" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECTION 2: NERF BATTLE STATION (Max Quantity: 1)
+           ============================================================ -->
+      <section class="content-block catalog-section" aria-labelledby="nerf-station-heading" data-section="nerf-battle-station" data-max-qty="1">
+        <div class="section-header">
+          <span class="step-badge">Section 2 of 4</span>
+          <h2 id="nerf-station-heading">Nerf Battle Station</h2>
+          <p class="section-subtext">Complete Nerf battle setup (2-hour base, up to 4 hours max &bull; Limit 1 per event).</p>
+          <p class="section-inclusions" aria-label="Included with Nerf Battle Station">
+            <span class="inclusions-label">Includes:</span>
+            <span>Blasters</span>
+            <span>Darts</span>
+            <span>Safety glasses</span>
+            <span>12 Inflatable bunkers</span>
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="neu-card" data-item-key="nerf-battle-station" data-parent-id="GBRCI3AG6FPWICJVCKBKBASG" data-max-hours="4">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-nerf-battle-station">
+              <img src="assets/neft-battle.webp" alt="Mia Luxe Nerf Battle Station setup" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>Nerf Battle Station</h3>
+                  <span class="price-pill">From $125</span>
+                </div>
+                <p class="card-meta">2&ndash;4 hrs &bull; 3 package sizes available</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-nerf-battle-station" hidden>
+              <div class="drawer-inner">
+                <!-- Tier Selection -->
+                <div class="field-group">
+                  <label for="nerf-tier">Package Tier (2 Hours Included)</label>
+                  <select id="nerf-tier" name="nerf_tier">
+                    <option value="EYLUOUVOEXJ2O5MHIENF7YFW" data-price="125.00" data-label="Mini Nerf Battle Station (2 hrs)">
+                      Mini &mdash; Up to 10 children ($125.00)
+                    </option>
+                    <option value="I7ZJUY6ZS23VSFMDE62XCW5B" data-price="175.00" data-label="Signature Nerf Battle Station (2 hrs)">
+                      Signature &mdash; Up to 15 children ($175.00)
+                    </option>
+                    <option value="KBXZYXSLTLIVUOYSZL5H6YIP" data-price="225.00" data-label="Ultimate Nerf Battle Station (2 hrs)">
+                      Ultimate &mdash; Up to 20 children ($225.00)
+                    </option>
+                  </select>
+                </div>
+
+                <!-- Extra Time (4-hr max) -->
+                <div class="field-group">
+                  <label for="nerf-extra-time">Duration / Extra Time</label>
+                  <select id="nerf-extra-time" name="nerf_extra_time" data-addon-set="3KEHFL3T22XDIPAHRHETFNHL">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="IIDQEVS3GYGMRNFQPCZC5YLR" data-price="30.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$30.00</option>
+                    <option value="RCHOQX7HENLSFXHT2JVIUANF" data-price="60.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$60.00</option>
+                  </select>
+                </div>
+
+                <!-- Additional Child Add-on -->
+                <div class="field-group">
+                  <label for="nerf-extra-children">Additional Children ($10.00 each)</label>
+                  <div class="stepper-control">
+                    <button type="button" class="stepper-btn" data-action="decrement" data-target="nerf-extra-children" aria-label="Decrease additional children">&minus;</button>
+                    <input type="number" id="nerf-extra-children" name="nerf_extra_children" value="0" min="0" max="4" readonly data-choice-id="ZMZU7BO3S4N65MWP42TTOH77" data-unit-price="10.00">
+                    <button type="button" class="stepper-btn" data-action="increment" data-target="nerf-extra-children" aria-label="Increase additional children">+</button>
+                  </div>
+                </div>
+
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="nerf-battle-station">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="nerf-battle-station" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+<!-- ============================================================
+           SECTION 2: GIANT GAMES (4 Games &bull; Mix & Match Eligible)
+           ============================================================ -->
+      <section
+        class="content-block catalog-section"
+        aria-labelledby="giant-games-heading"
+        data-section="giant-games"
+        data-discount-id="YFY2HJVBD2DDLYZP4ESIEFK6"
+        data-bundle-2-base="40.00"
+        data-bundle-2-hr="15.00"
+        data-bundle-3-base="75.00"
+        data-bundle-3-hr="20.00"
+        data-bundle-4-base="110.00"
+        data-bundle-4-hr="30.00"
+      >
+        <div class="section-header">
+          <span class="step-badge">Section 2 of 4</span>
+          <h2 id="giant-games-heading">Giant Games</h2>
+          <p class="section-subtext">
+            Pick 2 or more Giant Games to unlock <strong>Mix &amp; Match</strong> pricing: 2 for $40 (+$15/hr), 3 for $75 (+$20/hr), or all 4 for $110 (+$30/hr).
+          </p>
+          <div class="mix-match-banner" id="mix-match-status" aria-live="polite">
+            Select 2+ Giant Games to activate Mix &amp; Match bundle savings.
+          </div>
+
+          <!-- Bundle Duration / Extra Time (active only when 2+ Giant Games are in cart) -->
+          <div class="field-group bundle-duration-group" id="giant-games-bundle-duration" hidden>
+            <div class="bundle-hours-notice" id="giant-games-bundle-notice" role="status">
+              <strong>Bundle additional hours</strong>
+              <span id="giant-games-bundle-rate-text"></span>
+            </div>
+            <label for="giant-games-extra-time">Bundle Duration / Extra Time</label>
+            <select id="giant-games-extra-time" name="giant_games_extra_time" disabled>
+              <option value="" data-extra-hours="0" data-total-hours="2">2 hours total (Included)</option>
+              <option value="2UV6THDHMOCXWH7UMPVLWLJV" data-extra-hours="1" data-total-hours="3">+1 hour (3 hours total)</option>
+              <option value="HWV6YXL5OGNKZ4MJCEH3CLNX" data-extra-hours="2" data-total-hours="4">+2 hours (4 hours total)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-grid">
+          <!-- Giant Connect 4 -->
+          <article class="neu-card" data-item-key="giant-connect-4" data-giant-game="true" data-parent-id="4VGLVX6YQRPDDNDGNTC2P3EH" data-item-id="HTGV4RI3X66ZD2LVFLEFRP5F" data-base-price="35.00" data-max-hours="4">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-giant-connect-4">
+              <img src="assets/giant-connect-four.png" alt="Giant Connect 4 yard game" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>Giant Connect 4</h3>
+                  <span class="price-pill">$35 / 2 hrs</span>
+                </div>
+                <p class="card-meta">2&ndash;4 hrs &bull; Mix &amp; Match eligible</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-giant-connect-4" hidden>
+              <div class="drawer-inner">
+                <div class="field-group">
+                  <label for="connect4-extra-time">Duration / Extra Time</label>
+                  <select id="connect4-extra-time" name="connect4_extra_time" data-addon-set="AYEA3GH6U4ULF6BKHIRBGKLE">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="2UV6THDHMOCXWH7UMPVLWLJV" data-price="10.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$10.00</option>
+                    <option value="HWV6YXL5OGNKZ4MJCEH3CLNX" data-price="20.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$20.00</option>
+                  </select>
+                </div>
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="giant-connect-4">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="giant-connect-4" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Corn Hole -->
+          <article class="neu-card" data-item-key="corn-hole" data-giant-game="true" data-parent-id="ETFZLMMHVLEYPKVYUOZ32PLB" data-item-id="V4IOQW3QX56YX4VS6W2JUNTJ" data-base-price="35.00" data-max-hours="4">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-corn-hole">
+              <img src="assets/giant-cornhole.avif" alt="Corn Hole boards and bean bags" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>Corn Hole</h3>
+                  <span class="price-pill">$35 / 2 hrs</span>
+                </div>
+                <p class="card-meta">2&ndash;4 hrs &bull; Mix &amp; Match eligible</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-corn-hole" hidden>
+              <div class="drawer-inner">
+                <div class="field-group">
+                  <label for="cornhole-extra-time">Duration / Extra Time</label>
+                  <select id="cornhole-extra-time" name="cornhole_extra_time" data-addon-set="AYEA3GH6U4ULF6BKHIRBGKLE">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="2UV6THDHMOCXWH7UMPVLWLJV" data-price="10.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$10.00</option>
+                    <option value="HWV6YXL5OGNKZ4MJCEH3CLNX" data-price="20.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$20.00</option>
+                  </select>
+                </div>
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="corn-hole">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="corn-hole" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Basket Pong -->
+          <article class="neu-card" data-item-key="basket-pong" data-giant-game="true" data-parent-id="65PPEIHUBOWMBJJIRYNVQPO6" data-item-id="XRPTM3A5BK5WSEYXIGTAKECW" data-base-price="25.00" data-max-hours="4">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-basket-pong">
+              <img src="assets/basketpong.avif" alt="Giant Basket Pong game set" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>Basket Pong</h3>
+                  <span class="price-pill">$25 / 2 hrs</span>
+                </div>
+                <p class="card-meta">2&ndash;4 hrs &bull; Mix &amp; Match eligible</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-basket-pong" hidden>
+              <div class="drawer-inner">
+                <div class="field-group">
+                  <label for="basketpong-extra-time">Duration / Extra Time</label>
+                  <select id="basketpong-extra-time" name="basketpong_extra_time" data-addon-set="AYEA3GH6U4ULF6BKHIRBGKLE">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="2UV6THDHMOCXWH7UMPVLWLJV" data-price="10.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$10.00</option>
+                    <option value="HWV6YXL5OGNKZ4MJCEH3CLNX" data-price="20.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$20.00</option>
+                  </select>
+                </div>
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="basket-pong">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="basket-pong" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Giant Jenga -->
+          <article class="neu-card" data-item-key="giant-jenga" data-giant-game="true" data-parent-id="P3WDFSUL7OPQBEPDAV6KLRNX" data-item-id="SHDOKUZTPC3SMQEQASRLKOFW" data-base-price="25.00" data-max-hours="4">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-giant-jenga">
+              <img src="assets/giant-jenga.webp" alt="Giant wooden stacking Jenga blocks" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>Giant Jenga</h3>
+                  <span class="price-pill">$25 / 2 hrs</span>
+                </div>
+                <p class="card-meta">2&ndash;4 hrs &bull; Mix &amp; Match eligible</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-giant-jenga" hidden>
+              <div class="drawer-inner">
+                <div class="field-group">
+                  <label for="jenga-extra-time">Duration / Extra Time</label>
+                  <select id="jenga-extra-time" name="jenga_extra_time" data-addon-set="AYEA3GH6U4ULF6BKHIRBGKLE">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="2UV6THDHMOCXWH7UMPVLWLJV" data-price="10.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$10.00</option>
+                    <option value="HWV6YXL5OGNKZ4MJCEH3CLNX" data-price="20.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$20.00</option>
+                  </select>
+                </div>
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="giant-jenga">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="giant-jenga" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+<!-- ============================================================
+           SECTION 3: TABLES (Max 5 Tables)
+           ============================================================ -->
+      <section class="content-block catalog-section" aria-labelledby="tables-heading" data-section="tables" data-max-tables="5">
+        <div class="section-header">
+          <span class="step-badge">Section 3 of 4</span>
+          <h2 id="tables-heading">Tables</h2>
+          <p class="section-subtext">
+            Almond Color Foldable Tables ($12 / 2 hrs per table, up to 6 hrs max). Up to 5 tables per event.
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="neu-card" data-item-key="foldable-table" data-parent-id="VCTHI5R6DV2PRQCFJQXQRRLF" data-item-id="7BUWA5SC55ATHPKATLGGPZPN" data-base-price="12.00" data-max-hours="6">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-foldable-table">
+              <img src="assets/almond-foldable-table.avif" alt="Almond Color Foldable Table" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>Almond Foldable Table</h3>
+                  <span class="price-pill">$12 / 2 hrs</span>
+                </div>
+                <p class="card-meta">Table only &bull; 2&ndash;6 hrs max</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-foldable-table" hidden>
+              <div class="drawer-inner">
+                <!-- Table Quantity (1 to 5) -->
+                <div class="field-group">
+                  <label for="table-qty">Number of Tables ($12.00 / 2 hrs each)</label>
+                  <div class="stepper-control">
+                    <button type="button" class="stepper-btn" data-action="decrement" data-target="table-qty" aria-label="Decrease tables">&minus;</button>
+                    <input type="number" id="table-qty" name="table_qty" value="1" min="1" max="5" readonly>
+                    <button type="button" class="stepper-btn" data-action="increment" data-target="table-qty" aria-label="Increase tables">+</button>
+                  </div>
+                </div>
+
+                <!-- Extra Time (6-hour max) -->
+                <div class="field-group">
+                  <label for="table-extra-time">Duration / Extra Time (Up to 6 Hours)</label>
+                  <select id="table-extra-time" name="table_extra_time" data-addon-set="E2IZHPVWQTQEGYKI26UOOFX3">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="TSSYZTOGIR27BX7EQC2VRXKV" data-price="5.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$5.00</option>
+                    <option value="MOMBQPSUOENT7WBKBPZ7C2MM" data-price="10.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$10.00</option>
+                    <option value="6XPNOS5FRAP44YAPJIXSWIZ2" data-price="15.00" data-total-hours="5">+3 hours (5 hours total) &mdash; +$15.00</option>
+                    <option value="NPG7UTVGYG3WQGIH7ZGPSWN5" data-price="20.00" data-total-hours="6">+4 hours (6 hours total) &mdash; +$20.00</option>
+                  </select>
+                </div>
+
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="foldable-table">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="foldable-table" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 4: CHAIRS (Max 40 Chairs)
+           ============================================================ -->
+      <section class="content-block catalog-section" aria-labelledby="chairs-heading" data-section="chairs" data-max-chairs="40">
+        <div class="section-header">
+          <span class="step-badge">Section 4 of 4</span>
+          <h2 id="chairs-heading">Chairs</h2>
+          <p class="section-subtext">
+            White Foldable Chairs ($1.75 / 2 hrs per chair, up to 6 hrs max). Starts at 8 chairs, up to 40 chairs per event.
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="neu-card" data-item-key="foldable-chair" data-parent-id="SI6APWSOYPGBLK46QOEIQTBV" data-item-id="7N7QNARRS2ASZWPFPCY3VONV" data-base-price="1.75" data-max-hours="6">
+            <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-foldable-chair">
+              <img src="assets/white-foldable-chairs.avif" alt="White Foldable Chair" class="card-thumb">
+              <div class="card-summary">
+                <div class="card-title-row">
+                  <h3>White Foldable Chair</h3>
+                  <span class="price-pill">$1.75 / 2 hrs</span>
+                </div>
+                <p class="card-meta">Chair only &bull; 8&ndash;40 chairs &bull; 2&ndash;6 hrs max</p>
+                <span class="card-status-badge" hidden>In Cart</span>
+              </div>
+              <span class="card-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div class="neu-card-drawer" id="drawer-foldable-chair" hidden>
+              <div class="drawer-inner">
+                <!-- Chair Quantity (8 to 40) -->
+                <div class="field-group">
+                  <label for="chair-qty">Number of Chairs ($1.75 / 2 hrs each)</label>
+                  <div class="stepper-control">
+                    <button type="button" class="stepper-btn" data-action="decrement" data-target="chair-qty" aria-label="Decrease chairs">&minus;</button>
+                    <input type="number" id="chair-qty" name="chair_qty" value="8" min="8" max="40" readonly>
+                    <button type="button" class="stepper-btn" data-action="increment" data-target="chair-qty" aria-label="Increase chairs">+</button>
+                  </div>
+                </div>
+
+                <!-- Extra Time (6-hour max) -->
+                <div class="field-group">
+                  <label for="chair-extra-time">Duration / Extra Time (Up to 6 Hours)</label>
+                  <select id="chair-extra-time" name="chair_extra_time" data-addon-set="E2IZHPVWQTQEGYKI26UOOFX3">
+                    <option value="" data-price="0" data-total-hours="2">2 hours total (Included)</option>
+                    <option value="TSSYZTOGIR27BX7EQC2VRXKV" data-price="5.00" data-total-hours="3">+1 hour (3 hours total) &mdash; +$5.00</option>
+                    <option value="MOMBQPSUOENT7WBKBPZ7C2MM" data-price="10.00" data-total-hours="4">+2 hours (4 hours total) &mdash; +$10.00</option>
+                    <option value="6XPNOS5FRAP44YAPJIXSWIZ2" data-price="15.00" data-total-hours="5">+3 hours (5 hours total) &mdash; +$15.00</option>
+                    <option value="NPG7UTVGYG3WQGIH7ZGPSWN5" data-price="20.00" data-total-hours="6">+4 hours (6 hours total) &mdash; +$20.00</option>
+                  </select>
+                </div>
+
+                <div class="drawer-actions">
+                  <button type="button" class="btn-add-cart" data-item-key="foldable-chair">Add to Cart</button>
+                  <button type="button" class="btn-remove-cart" data-item-key="foldable-chair" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           STEP 3: CUSTOMER DETAILS & PRE-TAX / DEPOSIT SUMMARY
+           ============================================================ -->
+      <section class="content-block summary-block" aria-labelledby="summary-heading">
+        <div class="section-header">
+          <span class="step-badge">Review &amp; Reserve</span>
+          <h2 id="summary-heading">Your Rental Summary</h2>
+        </div>
+
+        <!-- Customer Contact Fields for Square Invoice & Google Calendar -->
+        <div class="customer-details-grid">
+          <div class="field-group">
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name" name="customer_name" autocomplete="name" required>
+          </div>
+          <div class="field-group">
+            <label for="customer-email">Email Address (for Square Invoice)</label>
+            <input type="email" id="customer-email" name="customer_email" autocomplete="email" required>
+          </div>
+          <div class="field-group">
+            <label for="customer-phone">Phone Number</label>
+            <input type="tel" id="customer-phone" name="customer_phone" autocomplete="tel" required>
+          </div>
+          <div class="field-group">
+            <label for="event-address">Event Street Address (Tucson Area)</label>
+            <input type="text" id="event-address" name="event_address" autocomplete="street-address" required>
+          </div>
+        </div>
+
+        <!-- Dynamic Line-Item List -->
+        <div class="cart-items-box" id="cart-items-container" aria-live="polite">
+          <p class="empty-cart-msg">No items added yet. Tap any rental card above to customize and add it to your cart.</p>
+          <ul class="cart-line-list" id="cart-line-list" hidden></ul>
+        </div>
+
+        <!-- Pricing Breakdown -->
+        <dl class="price-breakdown">
+          <div class="price-row">
+            <dt>Event Duration</dt>
+            <dd id="summary-duration">2 hours (min)</dd>
+          </div>
+          <div class="price-row discount-row" id="mix-match-discount-row" hidden>
+            <dt>Giant Games Mix &amp; Match Savings</dt>
+            <dd id="summary-discount">&minus;$0.00</dd>
+          </div>
+          <div class="price-row subtotal-row">
+            <dt>Estimated Subtotal (Pre-Tax)</dt>
+            <dd id="summary-subtotal">$0.00</dd>
+          </div>
+          <div class="price-row tax-note-row">
+            <dt>Applicable Sales Tax</dt>
+            <dd id="summary-tax-note">Calculated on Square invoice</dd>
+          </div>
+          <div class="price-row deposit-row">
+            <dt>Estimated 30% Deposit Due Today</dt>
+            <dd id="summary-deposit">$0.00</dd>
+          </div>
+          <div class="price-row balance-row">
+            <dt>Remaining Balance (Due on Event Day)</dt>
+            <dd id="summary-balance">$0.00</dd>
+          </div>
+        </dl>
+
+        <!-- Booking Policy Acknowledgment -->
+        <div class="policy-box">
+          <p>
+            <strong>Booking &amp; Cancellation Policy:</strong> Bookings require at least 7 days' advance notice (up to 6 months ahead) and a 30% deposit via Square to reserve your date. Sundays are standard bookings, while weekday requests require Sheila's approval before the deposit invoice is sent. Cancellations made within 7 days of booking qualify for a full refund; after 7 days, rescheduling only is offered.
+          </p>
+          <label class="checkbox-label">
+            <input type="checkbox" id="policy-agree" name="policy_agree" required>
+            <span>I understand the 30% deposit, 7-day refund/reschedule policy, and event booking terms.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-book btn-reserve" id="btn-reserve">Reserve &amp; Send Square Invoice</button>
+      </section>
+
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">Mia Luxe Party Rentals</p>
+        <p class="footer-text">Tucson, AZ &bull; Hosted Slime Bars, Giant Lawn Games &amp; Event Seating</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#rentals">Rentals</a>
+        <a href="booking.html">Book Now</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/availability-picker.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,714 @@
+/* ==========================================================================
+   Mia Luxe Party Rentals — Mobile-First Neumorphic Booking Styles
+   Palette: Blush (#ffeef3), Soft Pink (#ffd9e5), White (#ffffff), Gold (#efbf04)
+   ========================================================================== */
+
+:root {
+  --bg-blush: #ffeef3;
+  --bg-blush-deep: #f8dce5;
+  --surface-white: #ffffff;
+  --surface-tint: #fff7fa;
+  --ink-primary: #2d1b22;
+  --ink-muted: #6b4e59;
+  --accent-rose: #d96b94;
+  --accent-rose-dark: #b84d75;
+  --accent-gold: #efbf04;
+  --accent-gold-soft: #fff8dc;
+  --border-soft: rgba(217, 107, 148, 0.16);
+
+  /* Neumorphic Shadows (Tight, close-hugging bevel with crisp highlights) */
+  --neu-raised:
+    3px 3px 5px rgba(196, 148, 166, 0.38),
+    -2.5px -2.5px 5px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --neu-raised-sm:
+    2px 2px 4px rgba(196, 148, 166, 0.32),
+    -2px -2px 4px rgba(255, 255, 255, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  --neu-pressed:
+    inset 2px 2px 4px rgba(196, 148, 166, 0.36),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.94);
+
+  --radius-card: 22px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+  --transition-fast: 180ms ease;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-blush);
+  color: var(--ink-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Layout & Section Blocks (Mobile First)
+   ========================================================================== */
+
+.booking-layout {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#rental-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.content-block {
+  background: linear-gradient(145deg, #fff9fb, var(--bg-blush));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  box-shadow: var(--neu-raised);
+  padding: 1.25rem 1rem;
+}
+
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-white);
+  box-shadow: var(--neu-raised-sm);
+  color: var(--accent-rose-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-header h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.section-subtext {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Step 1: Schedule Controls & Event Window Banner
+   ========================================================================== */
+
+.schedule-controls,
+.customer-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.field-group input[type="date"],
+.field-group input[type="text"],
+.field-group input[type="email"],
+.field-group input[type="tel"],
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--surface-white);
+  box-shadow: var(--neu-pressed);
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.field-group textarea {
+  resize: vertical;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-rose);
+  box-shadow:
+    var(--neu-pressed),
+    0 0 0 3px rgba(217, 107, 148, 0.22);
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.event-window-banner,
+.mix-match-banner {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-white);
+  box-shadow: var(--neu-raised-sm);
+  border-left: 4px solid var(--accent-gold);
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.event-window-banner .window-label {
+  color: var(--ink-muted);
+  margin-right: 0.35rem;
+}
+
+/* ==========================================================================
+   Step 2: Neumorphic Cards & Expandable Add-On Drawers
+   ========================================================================== */
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.neu-card {
+  background: var(--surface-tint);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  box-shadow: var(--neu-raised-sm);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.neu-card.is-in-cart {
+  border-color: var(--accent-gold);
+  box-shadow:
+    var(--neu-raised-sm),
+    0 0 0 2px rgba(239, 191, 4, 0.35);
+}
+
+.neu-card-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.neu-card-trigger:focus-visible {
+  outline: 2px solid var(--accent-rose);
+  outline-offset: -2px;
+}
+
+.card-thumb {
+  width: clamp(5.5rem, 11vw, 8.5rem);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 1rem;
+  background: var(--bg-blush-deep);
+  box-shadow: var(--neu-raised-sm);
+}
+
+.card-summary {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-title-row h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.price-pill {
+  flex-shrink: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-white);
+  box-shadow: var(--neu-raised-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-rose-dark);
+}
+
+.card-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.card-status-badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  border: 1px solid rgba(239, 191, 4, 0.55);
+  color: #6b5200;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.card-chevron {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-white);
+  box-shadow: var(--neu-raised-sm);
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  transition: transform var(--transition-fast);
+}
+
+.neu-card-trigger[aria-expanded="true"] .card-chevron {
+  transform: rotate(180deg);
+}
+
+/* Expanded Add-On Panel */
+.neu-card-drawer {
+  border-top: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, var(--bg-blush), var(--surface-tint));
+}
+
+.drawer-inner {
+  padding: 1rem 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Quantity Stepper (- / Value / +) */
+.stepper-control {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(52px, auto) 44px;
+  align-items: center;
+  width: fit-content;
+  border-radius: var(--radius-control);
+  background: var(--surface-white);
+  box-shadow: var(--neu-pressed);
+  overflow: hidden;
+}
+
+.stepper-btn {
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.stepper-btn:active {
+  background: var(--bg-blush-deep);
+}
+
+.stepper-control input[type="number"] {
+  width: 52px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-family: inherit;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.stepper-control input[type="number"]::-webkit-outer-spin-button,
+.stepper-control input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Drawer Action Buttons */
+.drawer-actions {
+  display: flex;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.btn-add-cart,
+.btn-remove-cart,
+.btn-reserve {
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-add-cart {
+  flex: 1;
+  padding: 0.7rem 1.25rem;
+  background: linear-gradient(135deg, var(--accent-rose), var(--accent-rose-dark));
+  color: var(--surface-white);
+  font-size: 0.92rem;
+  box-shadow: var(--neu-raised-sm);
+}
+
+.btn-add-cart:active {
+  transform: scale(0.98);
+  box-shadow: var(--neu-pressed);
+}
+
+.btn-remove-cart {
+  padding: 0.7rem 1rem;
+  background: var(--surface-white);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  box-shadow: var(--neu-raised-sm);
+}
+
+.section-inclusions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.65rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 16px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-soft);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  box-shadow:
+    inset 1.5px 1.5px 3px rgba(196, 148, 166, 0.30),
+    inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.92);
+}
+
+.section-inclusions .inclusions-label {
+  font-weight: 700;
+  margin-right: 0.15rem;
+}
+
+.section-inclusions span:not(.inclusions-label) {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--surface-white);
+  box-shadow:
+    1.5px 1.5px 3px rgba(196, 148, 166, 0.26),
+    -1.5px -1.5px 3px rgba(255, 255, 255, 0.94);
+}
+
+/* ==========================================================================
+   Step 3: Cart List, Price Breakdown & Reserve CTA
+   ========================================================================== */
+
+.cart-items-box {
+  margin-top: 1.15rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-white);
+  box-shadow: var(--neu-pressed);
+}
+
+.empty-cart-msg {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.cart-line-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.price-breakdown {
+  margin: 1.15rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-white);
+  box-shadow: var(--neu-raised-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.price-row dt {
+  color: var(--ink-muted);
+}
+
+.price-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-align: right;
+}
+
+.discount-row dd {
+  color: #1f7a4c;
+}
+
+.subtotal-row {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 1rem;
+}
+
+.subtotal-row dt,
+.subtotal-row dd {
+  font-weight: 700;
+}
+
+.deposit-row {
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  background: var(--accent-gold-soft);
+  font-size: 1rem;
+}
+
+.deposit-row dt,
+.deposit-row dd {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.policy-box {
+  margin-top: 1.1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-tint);
+  border: 1px solid var(--border-soft);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.policy-box p {
+  margin: 0 0 0.65rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  accent-color: var(--accent-rose-dark);
+}
+
+.btn-reserve {
+  width: 100%;
+  margin-top: 1.15rem;
+  padding: 0.9rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent-rose), var(--accent-rose-dark));
+  color: var(--surface-white);
+  font-size: 1rem;
+  box-shadow: var(--neu-raised);
+}
+
+.btn-reserve:hover {
+  box-shadow:
+    var(--neu-raised),
+    0 0 0 3px rgba(239, 191, 4, 0.35);
+}
+
+.btn-reserve:active {
+  transform: scale(0.99);
+  box-shadow: var(--neu-pressed);
+}
+
+/* ==========================================================================
+   Tablet & Desktop Scaling
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  :root {
+    --neu-raised:
+      3.5px 3.5px 6px rgba(196, 148, 166, 0.38),
+      -3px -3px 6px rgba(255, 255, 255, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .booking-layout {
+    padding: 2rem 1.5rem 4rem;
+    gap: 2rem;
+  }
+
+  #rental-booking-form {
+    gap: 2rem;
+  }
+
+  .content-block {
+    padding: 1.75rem 1.75rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.55rem;
+  }
+
+  .schedule-controls,
+  .customer-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+
+  /* 2-column card layout for Giant Games on tablet+ */
+  .catalog-section[data-section="giant-games"] .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .neu-card-trigger:hover .card-chevron {
+    color: var(--accent-rose-dark);
+  }
+
+  .btn-reserve {
+    max-width: 420px;
+  }
+}
+/* ==========================================================================
+   Centered Sticky Confirmation Notice
+   ========================================================================== */
+
+.request-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(45, 27, 34, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.request-modal-card {
+  position: relative;
+  width: min(100%, 500px);
+  padding: 2rem 1.65rem 1.75rem;
+  border-radius: var(--radius-card);
+  border: 2px solid var(--accent-gold);
+  background: linear-gradient(145deg, var(--surface-white), var(--bg-blush));
+  box-shadow:
+    0 14px 28px rgba(45, 27, 34, 0.20),
+    0 0 0 3px rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+.request-modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--surface-white);
+  box-shadow: var(--neu-raised-sm);
+  color: var(--ink-primary);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.request-modal-close:hover {
+  background: var(--bg-blush-deep);
+}
+
+.request-modal-close:active {
+  transform: scale(0.95);
+  box-shadow: var(--neu-pressed);
+}
+
+.request-modal-card h3 {
+  margin: 0.25rem 0 0.65rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.request-modal-body {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
