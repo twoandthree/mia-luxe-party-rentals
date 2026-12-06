@@ -39,6 +39,7 @@
   let currentBookingId = null;
   let selectedSlot = null; // { date: 'YYYY-MM-DD', startTime: 'HH:MM', special: boolean }
   let picker = null;
+  let isSubmitting = false;
 
   // Delivery quote state
   let deliveryCents = null;
@@ -164,17 +165,7 @@
     };
   };
 
-  const renderSpecialRequestMessage = (result) => {
-    const fallbackDeposit = computeTotals().deposit;
-
-    // Clear active cart & booking state immediately so nothing can be double-submitted
-    cart.clear();
-    currentBookingId = null;
-    selectedSlot = null;
-    picker?.clearCache();
-    document.querySelectorAll(".neu-card").forEach((card) => setDrawerOpen(card, false));
-    renderCartAndSummary();
-
+  const getOrCreateRequestModal = () => {
     let overlay = document.getElementById("special-request-confirmation");
     if (!overlay) {
       overlay = document.createElement("div");
@@ -190,14 +181,16 @@
             class="request-modal-close"
             aria-label="Close confirmation message"
           >&times;</button>
-          <h3 id="request-modal-title">Booking Request Sent!</h3>
+          <h3 id="request-modal-title">Sending your request</h3>
           <p class="request-modal-body"></p>
         </div>
       `;
       document.body.appendChild(overlay);
 
       const closeModal = () => {
+        if (isSubmitting) return;
         overlay.hidden = true;
+        delete overlay.dataset.sending;
         const form = document.getElementById("rental-booking-form");
         form?.reset();
         deliveryCents = null;
@@ -222,11 +215,53 @@
         if (e.key === "Escape" && !overlay.hidden) closeModal();
       });
     }
+    return overlay;
+  };
+
+  const showSendingRequestModal = () => {
+    const overlay = getOrCreateRequestModal();
+    const titleEl = overlay.querySelector("#request-modal-title");
+    const bodyEl = overlay.querySelector(".request-modal-body");
+    const closeBtn = overlay.querySelector(".request-modal-close");
+
+    overlay.dataset.sending = "true";
+    if (titleEl) titleEl.textContent = "Sending your request";
+    if (bodyEl) bodyEl.textContent = "";
+    if (closeBtn) closeBtn.hidden = true;
+
+    overlay.hidden = false;
+  };
+
+  const hideRequestModal = () => {
+    const overlay = document.getElementById("special-request-confirmation");
+    if (!overlay) return;
+    delete overlay.dataset.sending;
+    overlay.hidden = true;
+  };
+
+  const renderSpecialRequestMessage = (result) => {
+    const fallbackDeposit = computeTotals().deposit;
+
+    // Clear active cart & booking state once the request completes
+    cart.clear();
+    currentBookingId = null;
+    selectedSlot = null;
+    picker?.clearCache();
+    document.querySelectorAll(".neu-card").forEach((card) => setDrawerOpen(card, false));
+    renderCartAndSummary();
+
+    const overlay = getOrCreateRequestModal();
+    delete overlay.dataset.sending;
 
     const depositAmount =
       typeof result.depositCents === "number"
         ? (result.depositCents / 100).toFixed(2)
         : fallbackDeposit.toFixed(2);
+
+    const titleEl = overlay.querySelector("#request-modal-title");
+    if (titleEl) {
+      titleEl.textContent = "Booking Request Sent!";
+    }
 
     const bodyEl = overlay.querySelector(".request-modal-body");
     if (bodyEl) {
@@ -235,8 +270,13 @@
         `you'll get an email with your deposit invoice (30%, $${depositAmount}).`;
     }
 
+    const closeBtn = overlay.querySelector(".request-modal-close");
+    if (closeBtn) {
+      closeBtn.hidden = false;
+      closeBtn.focus();
+    }
+
     overlay.hidden = false;
-    overlay.querySelector(".request-modal-close")?.focus();
   };
 
   const syncSubmitButtonState = () => {
@@ -244,6 +284,11 @@
     const submitBtn = form?.querySelector('button[type="submit"]');
     const addressInput = document.getElementById("event-address");
     if (!submitBtn) return;
+
+    if (isSubmitting) {
+      submitBtn.disabled = true;
+      return;
+    }
 
     const currentAddr = (addressInput?.value || "").trim();
     const hasValidQuote =
@@ -970,6 +1015,8 @@
   // 7. Form Submit -> Square Order/Invoice or Special Request via Apps Script
   document.getElementById("rental-booking-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const {
       items: cartItems,
       itemsSubtotal,
@@ -1050,18 +1097,30 @@
       specialRequests: combinedSpecialRequests,
     };
 
+    isSubmitting = true;
+    syncSubmitButtonState();
+    showSendingRequestModal();
+
     try {
       const items = cartMapToItems(cart, eventInfo.hours);
       const expectedTotalCents =
         Math.round(itemsSubtotal * 100) + activeDeliveryCents;
       const result = await submitBooking(items, customer, eventInfo, expectedTotalCents);
 
+      isSubmitting = false;
+      syncSubmitButtonState();
+
       if (result.invoiceUrl && !result.awaitingApproval && !result.specialRequest) {
+        hideRequestModal();
         window.location.href = result.invoiceUrl;
       } else {
         renderSpecialRequestMessage(result);
       }
     } catch (err) {
+      isSubmitting = false;
+      hideRequestModal();
+      syncSubmitButtonState();
+
       const msg = err?.message || "Could not submit your booking.";
       if (/taken|booked|unavailable|conflict|slot/i.test(msg)) {
         selectedSlot = null;

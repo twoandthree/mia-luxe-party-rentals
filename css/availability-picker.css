@@ -418,3 +418,21 @@
     font-size: 0.74rem;
   }
 }
+
+/* Spacing for special request notice & clean fit for time slot pills */
+#mlp-picker [class*="special"],
+#mlp-picker [class*="notice"] {
+  margin-bottom: 1rem;
+}
+
+#mlp-picker [class*="slot"],
+#mlp-picker [class*="time"] button,
+#mlp-picker button[class*="time"] {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(0.74rem, 0.85vw, 0.88rem);
+  padding-inline: 0.65rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

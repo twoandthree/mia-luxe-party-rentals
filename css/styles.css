@@ -486,3 +486,37 @@ body {
     text-align: center;
   }
 }
+
+@media (max-width: 480px) {
+  .site-nav,
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .site-nav a,
+  nav a {
+    font-size: 0.72rem;
+    padding: 0.42rem 0.65rem;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-nav,
+  nav {
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .site-nav a,
+  nav a {
+    font-size: 0.72rem;
+    padding: 0.42rem 0.65rem;
+    white-space: nowrap;
+  }
+}

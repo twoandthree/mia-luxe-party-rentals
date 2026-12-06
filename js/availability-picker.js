@@ -82,10 +82,11 @@ function createAvailabilityPicker(root, opts) {
       const d = new Date(view.getFullYear(), view.getMonth(), n);
       const date = ymd(d), info = days[date];
       const inRange = d >= minDate && d <= maxDate;
-      const open = inRange && info && !info.blocked && info.times.length > 0;
+      const blockedByFair = isBlackoutDate(date);
+      const open = inRange && !blockedByFair && info && !info.blocked && info.times.length > 0;
       const cls = !inRange ? 'out' : !open ? 'full' : info.special ? 'special' : 'open';
       const label = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) +
-        (cls === 'open' ? ', available' : cls === 'special' ? ', special request' : cls === 'full' ? ', booked' : '');
+        (cls === 'open' ? ', available' : cls === 'special' ? ', special request' : cls === 'full' ? ', unavailable' : '');
       cells.push(`<button type="button" class="mlp-day ${cls}${date === selDate ? ' sel' : ''}"
         data-date="${date}" ${open ? '' : 'disabled'} aria-label="${label}">${n}</button>`);
     }
@@ -93,10 +94,10 @@ function createAvailabilityPicker(root, opts) {
     $grid.querySelectorAll('.mlp-day:not([disabled])').forEach(b =>
       b.addEventListener('click', () => { selDate = b.dataset.date; selTime = null; render(); emit(); }));
 
-    // If the selected day/time no longer fits (e.g. hours changed), clear it.
+    // If the selected day/time no longer fits (e.g. hours changed or date is blocked), clear it.
     if (selDate && selDate.slice(0, 7) === month) {
       const info = days[selDate];
-      if (!info || !info.times.length) { selDate = null; selTime = null; emit(); }
+      if (isBlackoutDate(selDate) || !info || !info.times.length) { selDate = null; selTime = null; emit(); }
       else if (selTime && !info.times.includes(selTime)) { selTime = null; emit(); }
     }
     renderTimes(selDate && selDate.slice(0, 7) === month ? days[selDate] : null, hours);
@@ -131,6 +132,11 @@ function createAvailabilityPicker(root, opts) {
   function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
   function addHours(t, h) { const [H, M] = t.split(':').map(Number); return `${String(H + h).padStart(2, '0')}:${String(M).padStart(2, '0')}`; }
   function fmt(t) { const [H, M] = t.split(':').map(Number); return `${(H % 12) || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; }
+  function isBlackoutDate(yyyyMmDd) {
+    if (!yyyyMmDd) return false;
+    const monthDay = yyyyMmDd.slice(5); // "MM-DD"
+    return monthDay >= '04-15' && monthDay <= '04-25';
+  }
 
   render();
   return {
@@ -139,29 +145,3 @@ function createAvailabilityPicker(root, opts) {
     get value() { return selDate && selTime ? { date: selDate, startTime: selTime } : null; },
   };
 }
-
-/* Suggested CSS (matches your pink style; adjust colors to your variables)
-.mlp-picker { background:#fff; border:1px solid #f3d9e3; border-radius:20px; padding:20px; }
-.mlp-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-.mlp-month { font-family:Georgia,serif; font-weight:700; font-size:1.25rem; color:#2b1a22; }
-.mlp-nav { border:0; background:#fbeef3; color:#a8426b; width:36px; height:36px; border-radius:50%; font-size:1.3rem; cursor:pointer; }
-.mlp-nav:disabled { opacity:.35; cursor:default; }
-.mlp-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-.mlp-dow { text-align:center; font-size:.75rem; font-weight:700; color:#9a7a88; padding:4px 0; }
-.mlp-day { aspect-ratio:1; border-radius:12px; border:1px solid transparent; background:none; font-size:1rem; cursor:pointer; position:relative; }
-.mlp-day.open { background:#fbeef3; color:#7d2450; font-weight:700; }
-.mlp-day.special { color:#5d4a52; border-color:#eadde3; }
-.mlp-day.full { color:#c9b8bf; text-decoration:line-through; cursor:default; }
-.mlp-day.out { color:#e1d6db; cursor:default; }
-.mlp-day.sel { background:#a8426b; color:#fff; border-color:#a8426b; }
-.mlp-legend { display:flex; gap:16px; flex-wrap:wrap; font-size:.8rem; color:#7a6670; margin:12px 0; }
-.mlp-legend .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
-.dot.open { background:#e7a9c1; } .dot.special { border:1px solid #c9b8bf; } .dot.full { background:#e6dde1; }
-.mlp-chips { display:flex; flex-wrap:wrap; gap:8px; }
-.mlp-chip { border:1px solid #eadde3; background:#fff; border-radius:999px; padding:10px 16px; cursor:pointer; font-weight:600; color:#4a3640; }
-.mlp-chip.sel { background:#a8426b; color:#fff; border-color:#a8426b; }
-.mlp-day-title { font-weight:700; margin:8px 0; }
-.mlp-special-note { background:#fff6e9; border:1px solid #f4dfb8; border-radius:12px; padding:10px 12px; font-size:.9rem; color:#6b4e1f; }
-.mlp-hint { font-size:.85rem; color:#8a7580; }
-.mlp-loading, .mlp-error { grid-column:1/-1; text-align:center; padding:40px 0; color:#8a7580; }
-*/
