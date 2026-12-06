@@ -190,7 +190,6 @@
             class="request-modal-close"
             aria-label="Close confirmation message"
           >&times;</button>
-          <span class="step-badge">Request Received</span>
           <h3 id="request-modal-title">Booking Request Sent!</h3>
           <p class="request-modal-body"></p>
         </div>
