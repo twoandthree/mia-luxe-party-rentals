@@ -29,8 +29,11 @@
     inset 2px 2px 4px rgba(196, 148, 166, 0.36),
     inset -2px -2px 4px rgba(255, 255, 255, 0.94);
 
-  --radius-card: 22px;
-  --radius-control: 14px;
+  --font-display: "Libre Bodoni", serif;
+  --font-body: "Outfit", sans-serif;
+
+  --radius-card: clamp(18px, 1vw + 15px, 24px);
+  --radius-control: clamp(12px, 0.5vw + 10px, 15px);
   --radius-pill: 999px;
   --transition-fast: 180ms ease;
 }
@@ -49,7 +52,9 @@ body {
   margin: 0;
   background-color: var(--bg-blush);
   color: var(--ink-primary);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  font-size: clamp(0.95rem, 0.25vw + 0.88rem, 1.05rem);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -59,24 +64,35 @@ img {
   max-width: 100%;
 }
 
+p,
+.section-subtext,
+.card-meta,
+.field-hint,
+.policy-box,
+.empty-cart-msg,
+.request-modal-body {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+}
+
 /* ==========================================================================
-   Layout & Section Blocks (Mobile First)
+   Layout & Section Blocks (Mobile First with Fluid Clamp Scaling)
    ========================================================================== */
 
 .booking-layout {
   width: 100%;
-  max-width: 1120px;
+  max-width: min(1120px, 94vw);
   margin: 0 auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: clamp(1.15rem, 2vw + 0.7rem, 2.25rem) clamp(0.9rem, 1.5vw + 0.45rem, 1.75rem) clamp(2.75rem, 3vw + 1.75rem, 4.25rem);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(1.35rem, 1.2vw + 1rem, 2rem);
 }
 
 #rental-booking-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(1.35rem, 1.2vw + 1rem, 2rem);
 }
 
 .content-block {
@@ -84,21 +100,21 @@ img {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-card);
   box-shadow: var(--neu-raised);
-  padding: 1.25rem 1rem;
+  padding: clamp(1.15rem, 1.4vw + 0.8rem, 1.85rem);
 }
 
 .section-header {
-  margin-bottom: 1rem;
+  margin-bottom: clamp(0.85rem, 0.6vw + 0.65rem, 1.15rem);
 }
 
 .step-badge {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: clamp(0.22rem, 0.2vw + 0.16rem, 0.3rem) clamp(0.65rem, 0.4vw + 0.5rem, 0.85rem);
   border-radius: var(--radius-pill);
   background: var(--surface-white);
   box-shadow: var(--neu-raised-sm);
   color: var(--accent-rose-dark);
-  font-size: 0.75rem;
+  font-size: clamp(0.7rem, 0.15vw + 0.66rem, 0.78rem);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -106,15 +122,18 @@ img {
 }
 
 .section-header h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.35rem;
-  line-height: 1.25;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.1vw + 1.05rem, 2.3rem);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
   color: var(--ink-primary);
 }
 
 .section-subtext {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: clamp(0.88rem, 0.25vw + 0.82rem, 0.98rem);
   color: var(--ink-muted);
 }
 
@@ -126,7 +145,7 @@ img {
 .customer-details-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: clamp(0.9rem, 0.6vw + 0.7rem, 1.2rem);
 }
 
 .field-group {
@@ -136,7 +155,7 @@ img {
 }
 
 .field-group label {
-  font-size: 0.88rem;
+  font-size: clamp(0.85rem, 0.15vw + 0.8rem, 0.92rem);
   font-weight: 600;
   color: var(--ink-primary);
 }
@@ -148,15 +167,16 @@ img {
 .field-group select,
 .field-group textarea {
   width: 100%;
-  min-height: 46px;
-  padding: 0.65rem 0.85rem;
+  min-height: clamp(44px, 0.4vw + 42px, 48px);
+  padding: clamp(0.6rem, 0.25vw + 0.52rem, 0.72rem) clamp(0.8rem, 0.4vw + 0.68rem, 0.95rem);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-control);
   background: var(--surface-white);
   box-shadow: var(--neu-pressed);
   color: var(--ink-primary);
-  font-size: 0.95rem;
-  font-family: inherit;
+  font-size: clamp(0.92rem, 0.2vw + 0.86rem, 1rem);
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
   transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -175,19 +195,19 @@ img {
 }
 
 .field-hint {
-  font-size: 0.78rem;
+  font-size: clamp(0.75rem, 0.15vw + 0.7rem, 0.82rem);
   color: var(--ink-muted);
 }
 
 .event-window-banner,
 .mix-match-banner {
-  margin-top: 1rem;
-  padding: 0.8rem 1rem;
+  margin-top: clamp(0.85rem, 0.5vw + 0.7rem, 1.1rem);
+  padding: clamp(0.75rem, 0.4vw + 0.62rem, 0.9rem) clamp(0.9rem, 0.6vw + 0.75rem, 1.1rem);
   border-radius: var(--radius-control);
   background: var(--surface-white);
   box-shadow: var(--neu-raised-sm);
   border-left: 4px solid var(--accent-gold);
-  font-size: 0.88rem;
+  font-size: clamp(0.85rem, 0.2vw + 0.8rem, 0.92rem);
   color: var(--ink-primary);
 }
 
@@ -203,7 +223,7 @@ img {
 .catalog-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: clamp(0.9rem, 0.6vw + 0.7rem, 1.2rem);
 }
 
 .neu-card {
@@ -226,14 +246,15 @@ img {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.85rem;
+  gap: clamp(0.75rem, 0.6vw + 0.58rem, 1rem);
+  padding: clamp(0.8rem, 0.5vw + 0.65rem, 1rem);
   border: 0;
   background: transparent;
   color: inherit;
   text-align: left;
   cursor: pointer;
-  font-family: inherit;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
 }
 
 .neu-card-trigger:focus-visible {
@@ -242,12 +263,12 @@ img {
 }
 
 .card-thumb {
-  width: clamp(5.5rem, 11vw, 8.5rem);
+  width: clamp(5.5rem, 10vw + 2rem, 8.5rem);
   aspect-ratio: 1 / 1;
   height: auto;
   flex-shrink: 0;
   object-fit: cover;
-  border-radius: 1rem;
+  border-radius: clamp(12px, 0.6vw + 10px, 16px);
   background: var(--bg-blush-deep);
   box-shadow: var(--neu-raised-sm);
 }
@@ -266,25 +287,28 @@ img {
 
 .card-title-row h3 {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 0.9vw + 0.88rem, 1.42rem);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1.22;
   color: var(--ink-primary);
 }
 
 .price-pill {
   flex-shrink: 0;
-  padding: 0.2rem 0.6rem;
+  padding: clamp(0.18rem, 0.15vw + 0.14rem, 0.25rem) clamp(0.55rem, 0.3vw + 0.45rem, 0.7rem);
   border-radius: var(--radius-pill);
   background: var(--surface-white);
   box-shadow: var(--neu-raised-sm);
-  font-size: 0.8rem;
+  font-size: clamp(0.76rem, 0.15vw + 0.72rem, 0.84rem);
   font-weight: 700;
   color: var(--accent-rose-dark);
 }
 
 .card-meta {
   margin: 0.25rem 0 0;
-  font-size: 0.82rem;
+  font-size: clamp(0.78rem, 0.2vw + 0.74rem, 0.86rem);
   color: var(--ink-muted);
 }
 
@@ -296,14 +320,14 @@ img {
   background: var(--accent-gold-soft);
   border: 1px solid rgba(239, 191, 4, 0.55);
   color: #6b5200;
-  font-size: 0.72rem;
+  font-size: clamp(0.68rem, 0.12vw + 0.65rem, 0.75rem);
   font-weight: 700;
 }
 
 .card-chevron {
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  width: clamp(28px, 0.4vw + 26px, 32px);
+  height: clamp(28px, 0.4vw + 26px, 32px);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -325,7 +349,7 @@ img {
 }
 
 .drawer-inner {
-  padding: 1rem 0.95rem 1.1rem;
+  padding: clamp(0.9rem, 0.6vw + 0.7rem, 1.15rem) clamp(0.85rem, 0.6vw + 0.68rem, 1.1rem);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -334,7 +358,7 @@ img {
 /* Quantity Stepper (- / Value / +) */
 .stepper-control {
   display: inline-grid;
-  grid-template-columns: 44px minmax(52px, auto) 44px;
+  grid-template-columns: clamp(40px, 0.5vw + 38px, 46px) minmax(50px, auto) clamp(40px, 0.5vw + 38px, 46px);
   align-items: center;
   width: fit-content;
   border-radius: var(--radius-control);
@@ -344,11 +368,11 @@ img {
 }
 
 .stepper-btn {
-  height: 44px;
+  height: clamp(40px, 0.5vw + 38px, 46px);
   border: 0;
   background: transparent;
   color: var(--ink-primary);
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 0.25vw + 0.98rem, 1.2rem);
   font-weight: 700;
   cursor: pointer;
   transition: background-color var(--transition-fast);
@@ -359,15 +383,16 @@ img {
 }
 
 .stepper-control input[type="number"] {
-  width: 52px;
-  height: 44px;
+  width: clamp(48px, 0.6vw + 46px, 56px);
+  height: clamp(40px, 0.5vw + 38px, 46px);
   border: 0;
   background: transparent;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: clamp(0.9rem, 0.2vw + 0.85rem, 1rem);
   font-weight: 700;
   color: var(--ink-primary);
-  font-family: inherit;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -381,17 +406,18 @@ img {
 /* Drawer Action Buttons */
 .drawer-actions {
   display: flex;
-  gap: 0.65rem;
+  gap: clamp(0.55rem, 0.4vw + 0.45rem, 0.75rem);
   padding-top: 0.25rem;
 }
 
 .btn-add-cart,
 .btn-remove-cart,
 .btn-reserve {
-  min-height: 46px;
+  min-height: clamp(44px, 0.4vw + 42px, 48px);
   border: 0;
   border-radius: var(--radius-pill);
-  font-family: inherit;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
   font-weight: 700;
   cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
@@ -399,10 +425,10 @@ img {
 
 .btn-add-cart {
   flex: 1;
-  padding: 0.7rem 1.25rem;
+  padding: clamp(0.65rem, 0.3vw + 0.55rem, 0.78rem) clamp(1.1rem, 0.8vw + 0.85rem, 1.4rem);
   background: linear-gradient(135deg, var(--accent-rose), var(--accent-rose-dark));
   color: var(--surface-white);
-  font-size: 0.92rem;
+  font-size: clamp(0.88rem, 0.2vw + 0.82rem, 0.96rem);
   box-shadow: var(--neu-raised-sm);
 }
 
@@ -412,10 +438,10 @@ img {
 }
 
 .btn-remove-cart {
-  padding: 0.7rem 1rem;
+  padding: clamp(0.65rem, 0.3vw + 0.55rem, 0.78rem) clamp(0.9rem, 0.5vw + 0.75rem, 1.15rem);
   background: var(--surface-white);
   color: var(--ink-muted);
-  font-size: 0.88rem;
+  font-size: clamp(0.84rem, 0.18vw + 0.78rem, 0.92rem);
   box-shadow: var(--neu-raised-sm);
 }
 
@@ -427,11 +453,11 @@ img {
   width: fit-content;
   max-width: 100%;
   margin: 0.65rem 0 0;
-  padding: 0.5rem 0.75rem;
-  border-radius: 16px;
+  padding: clamp(0.45rem, 0.3vw + 0.38rem, 0.58rem) clamp(0.65rem, 0.4vw + 0.55rem, 0.85rem);
+  border-radius: clamp(14px, 0.4vw + 12px, 18px);
   background: var(--surface-tint);
   border: 1px solid var(--border-soft);
-  font-size: 0.84rem;
+  font-size: clamp(0.8rem, 0.18vw + 0.75rem, 0.88rem);
   line-height: 1.35;
   box-shadow:
     inset 1.5px 1.5px 3px rgba(196, 148, 166, 0.30),
@@ -446,7 +472,7 @@ img {
 .section-inclusions span:not(.inclusions-label) {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: clamp(0.76rem, 0.15vw + 0.72rem, 0.84rem);
   background: var(--surface-white);
   box-shadow:
     1.5px 1.5px 3px rgba(196, 148, 166, 0.26),
@@ -458,8 +484,8 @@ img {
    ========================================================================== */
 
 .cart-items-box {
-  margin-top: 1.15rem;
-  padding: 0.9rem 1rem;
+  margin-top: clamp(1rem, 0.6vw + 0.8rem, 1.25rem);
+  padding: clamp(0.8rem, 0.5vw + 0.68rem, 1.05rem);
   border-radius: var(--radius-control);
   background: var(--surface-white);
   box-shadow: var(--neu-pressed);
@@ -467,7 +493,7 @@ img {
 
 .empty-cart-msg {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: clamp(0.84rem, 0.2vw + 0.78rem, 0.92rem);
   color: var(--ink-muted);
   text-align: center;
 }
@@ -482,8 +508,8 @@ img {
 }
 
 .price-breakdown {
-  margin: 1.15rem 0 0;
-  padding: 0.9rem 1rem;
+  margin: clamp(1rem, 0.6vw + 0.8rem, 1.25rem) 0 0;
+  padding: clamp(0.8rem, 0.5vw + 0.68rem, 1.05rem);
   border-radius: var(--radius-control);
   background: var(--surface-white);
   box-shadow: var(--neu-raised-sm);
@@ -497,7 +523,7 @@ img {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
-  font-size: 0.92rem;
+  font-size: clamp(0.88rem, 0.2vw + 0.82rem, 0.96rem);
 }
 
 .price-row dt {
@@ -518,7 +544,7 @@ img {
 .subtotal-row {
   padding-top: 0.55rem;
   border-top: 1px solid var(--border-soft);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 0.22vw + 0.9rem, 1.05rem);
 }
 
 .subtotal-row dt,
@@ -527,10 +553,10 @@ img {
 }
 
 .deposit-row {
-  padding: 0.6rem 0.75rem;
-  border-radius: 12px;
+  padding: clamp(0.55rem, 0.3vw + 0.45rem, 0.68rem) clamp(0.7rem, 0.4vw + 0.6rem, 0.85rem);
+  border-radius: clamp(10px, 0.3vw + 9px, 13px);
   background: var(--accent-gold-soft);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 0.22vw + 0.9rem, 1.05rem);
 }
 
 .deposit-row dt,
@@ -540,12 +566,12 @@ img {
 }
 
 .policy-box {
-  margin-top: 1.1rem;
-  padding: 0.85rem 1rem;
+  margin-top: clamp(0.95rem, 0.5vw + 0.8rem, 1.2rem);
+  padding: clamp(0.75rem, 0.4vw + 0.65rem, 0.95rem) clamp(0.9rem, 0.5vw + 0.75rem, 1.1rem);
   border-radius: var(--radius-control);
   background: var(--surface-tint);
   border: 1px solid var(--border-soft);
-  font-size: 0.84rem;
+  font-size: clamp(0.8rem, 0.18vw + 0.75rem, 0.88rem);
   color: var(--ink-muted);
 }
 
@@ -563,20 +589,20 @@ img {
 }
 
 .checkbox-label input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
+  width: clamp(17px, 0.2vw + 16px, 19px);
+  height: clamp(17px, 0.2vw + 16px, 19px);
   margin-top: 0.15rem;
   flex-shrink: 0;
   accent-color: var(--accent-rose-dark);
 }
 
 .btn-reserve {
-  width: 100%;
-  margin-top: 1.15rem;
-  padding: 0.9rem 1.5rem;
+  width: clamp(100%, 100%, 420px);
+  margin-top: clamp(1rem, 0.6vw + 0.8rem, 1.25rem);
+  padding: clamp(0.82rem, 0.35vw + 0.72rem, 0.98rem) clamp(1.35rem, 1vw + 1rem, 1.75rem);
   background: linear-gradient(135deg, var(--accent-rose), var(--accent-rose-dark));
   color: var(--surface-white);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 0.22vw + 0.88rem, 1.05rem);
   box-shadow: var(--neu-raised);
 }
 
@@ -603,33 +629,14 @@ img {
       inset 0 1px 0 rgba(255, 255, 255, 0.75);
   }
 
-  .booking-layout {
-    padding: 2rem 1.5rem 4rem;
-    gap: 2rem;
-  }
-
-  #rental-booking-form {
-    gap: 2rem;
-  }
-
-  .content-block {
-    padding: 1.75rem 1.75rem;
-  }
-
-  .section-header h2 {
-    font-size: 1.55rem;
-  }
-
   .schedule-controls,
   .customer-details-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.15rem;
   }
 
   /* 2-column card layout for Giant Games on tablet+ */
   .catalog-section[data-section="giant-games"] .catalog-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.15rem;
   }
 }
 
@@ -637,11 +644,8 @@ img {
   .neu-card-trigger:hover .card-chevron {
     color: var(--accent-rose-dark);
   }
-
-  .btn-reserve {
-    max-width: 420px;
-  }
 }
+
 /* ==========================================================================
    Centered Sticky Confirmation Notice
    ========================================================================== */
@@ -652,15 +656,15 @@ img {
   z-index: 9999;
   display: grid;
   place-items: center;
-  padding: 1.25rem;
+  padding: clamp(1rem, 1.5vw + 0.6rem, 1.75rem);
   background: rgba(45, 27, 34, 0.42);
   backdrop-filter: blur(4px);
 }
 
 .request-modal-card {
   position: relative;
-  width: min(100%, 500px);
-  padding: 2rem 1.65rem 1.75rem;
+  width: clamp(280px, 92vw, 500px);
+  padding: clamp(1.65rem, 1.5vw + 1.2rem, 2.25rem) clamp(1.35rem, 1.2vw + 1rem, 1.85rem) clamp(1.5rem, 1.2vw + 1.15rem, 1.95rem);
   border-radius: var(--radius-card);
   border: 2px solid var(--accent-gold);
   background: linear-gradient(145deg, var(--surface-white), var(--bg-blush));
@@ -672,10 +676,10 @@ img {
 
 .request-modal-close {
   position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
-  width: 38px;
-  height: 38px;
+  top: clamp(0.75rem, 0.4vw + 0.6rem, 0.95rem);
+  right: clamp(0.75rem, 0.4vw + 0.6rem, 0.95rem);
+  width: clamp(34px, 0.4vw + 32px, 40px);
+  height: clamp(34px, 0.4vw + 32px, 40px);
   display: grid;
   place-items: center;
   border: 1px solid var(--border-soft);
@@ -683,7 +687,7 @@ img {
   background: var(--surface-white);
   box-shadow: var(--neu-raised-sm);
   color: var(--ink-primary);
-  font-size: 1.35rem;
+  font-size: clamp(1.2rem, 0.3vw + 1.1rem, 1.4rem);
   line-height: 1;
   cursor: pointer;
   transition: transform var(--transition-fast), background-color var(--transition-fast);
@@ -700,14 +704,17 @@ img {
 
 .request-modal-card h3 {
   margin: 0.25rem 0 0.65rem;
-  font-size: 1.45rem;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.35vw + 1.1rem, 1.95rem);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1.22;
   color: var(--ink-primary);
 }
 
 .request-modal-body {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: clamp(0.98rem, 0.3vw + 0.9rem, 1.12rem);
   line-height: 1.55;
   font-weight: 500;
   color: var(--ink-primary);

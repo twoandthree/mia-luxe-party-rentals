@@ -29,6 +29,8 @@
   --mlp-amber-line: rgba(182, 134, 54, 0.35);
   --mlp-amber-ink: #6b4e1f;
 
+  --font-body: "Host Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
   display: block;
   width: 100%;
   max-width: 100%;
@@ -37,14 +39,20 @@
   border-radius: 24px;
   padding: 20px;
   box-shadow:
-    10px 10px 24px var(--neu-shadow),
-    -8px -8px 20px var(--neu-light);
+    3.5px 3.5px 6px rgba(196, 148, 166, 0.36),
+    -3px -3px 6px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
   color: var(--mlp-ink);
-  font: inherit;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
 }
 
-.mlp-picker button {
-  font: inherit;
+.mlp-picker button,
+.mlp-picker input,
+.mlp-picker textarea,
+.mlp-picker select {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
 }
 
 /* Header: ‹ December 2026 › */
@@ -57,7 +65,8 @@
 }
 
 .mlp-month {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: clamp(1.05rem, 2.2vw, 1.28rem);
   letter-spacing: -0.01em;
@@ -80,8 +89,9 @@
   justify-content: center;
   cursor: pointer;
   box-shadow:
-    5px 5px 12px var(--neu-shadow),
-    -5px -5px 12px var(--neu-light);
+    2px 2px 4px rgba(196, 148, 166, 0.32),
+    -2px -2px 4px rgba(255, 255, 255, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
   transition: transform 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
 }
 
@@ -89,15 +99,15 @@
   color: var(--mlp-rose-deep);
   transform: translateY(-1px);
   box-shadow:
-    7px 7px 15px var(--neu-shadow-strong),
-    -6px -6px 14px var(--neu-light);
+    3px 3px 5px rgba(196, 148, 166, 0.38),
+    -2.5px -2.5px 5px rgba(255, 255, 255, 0.95);
 }
 
 .mlp-nav:active:not(:disabled) {
   transform: translateY(0);
   box-shadow:
-    inset 3px 3px 7px var(--neu-shadow-strong),
-    inset -3px -3px 7px var(--neu-light);
+    inset 2px 2px 4px rgba(196, 148, 166, 0.36),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.94);
 }
 
 .mlp-nav:disabled {
@@ -136,8 +146,8 @@
   padding: 0;
   cursor: pointer;
   box-shadow:
-    4px 4px 9px var(--neu-shadow),
-    -4px -4px 9px var(--neu-light);
+    2px 2px 4px rgba(196, 148, 166, 0.28),
+    -2px -2px 4px rgba(255, 255, 255, 0.94);
   transition:
     transform 0.14s ease,
     box-shadow 0.14s ease,
@@ -156,8 +166,8 @@
 .mlp-day.open:hover {
   transform: translateY(-1px);
   box-shadow:
-    6px 6px 13px var(--neu-shadow-strong),
-    -5px -5px 12px var(--neu-light);
+    3px 3px 5px rgba(196, 148, 166, 0.36),
+    -2.5px -2.5px 5px rgba(255, 255, 255, 0.95);
 }
 
 .mlp-day.special {
@@ -170,8 +180,8 @@
 .mlp-day.special:hover {
   transform: translateY(-1px);
   box-shadow:
-    6px 6px 13px var(--neu-shadow),
-    -5px -5px 12px var(--neu-light);
+    3px 3px 5px rgba(196, 148, 166, 0.32),
+    -2.5px -2.5px 5px rgba(255, 255, 255, 0.95);
 }
 
 .mlp-day.full {
@@ -179,8 +189,8 @@
   color: #b7a2ac;
   text-decoration: line-through;
   box-shadow:
-    inset 2px 2px 5px rgba(138, 66, 98, 0.1),
-    inset -2px -2px 5px var(--neu-light);
+    inset 1.5px 1.5px 3px rgba(196, 148, 166, 0.24),
+    inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.92);
   cursor: default;
 }
 
@@ -203,8 +213,8 @@
   font-weight: 700;
   transform: scale(1.02);
   box-shadow:
-    inset 2px 2px 6px rgba(54, 12, 29, 0.28),
-    5px 6px 14px var(--neu-shadow-strong);
+    inset 1.5px 1.5px 4px rgba(54, 12, 29, 0.28),
+    2.5px 2.5px 5px rgba(196, 148, 166, 0.38);
 }
 
 .mlp-day:focus-visible,
@@ -260,7 +270,8 @@
 }
 
 .mlp-day-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
   font-weight: 700;
   font-size: 1rem;
   margin: 0 0 10px;
@@ -289,8 +300,8 @@
   color: var(--mlp-ink);
   cursor: pointer;
   box-shadow:
-    4px 4px 10px var(--neu-shadow),
-    -4px -4px 10px var(--neu-light);
+    2px 2px 4px rgba(196, 148, 166, 0.30),
+    -2px -2px 4px rgba(255, 255, 255, 0.94);
   transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
 
@@ -298,8 +309,8 @@
   transform: translateY(-1px);
   border-color: rgba(168, 66, 107, 0.32);
   box-shadow:
-    6px 6px 14px var(--neu-shadow-strong),
-    -5px -5px 12px var(--neu-light);
+    3px 3px 5px rgba(196, 148, 166, 0.36),
+    -2.5px -2.5px 5px rgba(255, 255, 255, 0.95);
 }
 
 .mlp-chip.sel,
@@ -308,8 +319,8 @@
   border-color: var(--mlp-rose-deep);
   color: #fff;
   box-shadow:
-    inset 2px 2px 6px rgba(54, 12, 29, 0.25),
-    4px 5px 12px var(--neu-shadow);
+    inset 1.5px 1.5px 4px rgba(54, 12, 29, 0.25),
+    2.5px 2.5px 5px rgba(196, 148, 166, 0.36);
 }
 
 .mlp-special-note {
@@ -321,7 +332,7 @@
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--mlp-amber-ink);
-  box-shadow: inset 2px 2px 6px rgba(182, 134, 54, 0.12);
+  box-shadow: inset 1.5px 1.5px 3px rgba(182, 134, 54, 0.14);
 }
 
 .mlp-hint {
@@ -343,8 +354,7 @@
   font-weight: 600;
 }
 
-/* Keep Special requests box aligned inside its container */
-/* Recessed neumorphic well for Special requests (matches .mlp-day.full) */
+/* Recessed neumorphic well for Special requests */
 #special-requests {
   display: block;
   width: 100%;
@@ -357,13 +367,14 @@
   border-radius: 16px;
   background: rgba(235, 222, 228, 0.55);
   color: #2b1a22;
-  font: inherit;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
   font-size: 0.92rem;
   line-height: 1.45;
   resize: vertical;
   box-shadow:
-    inset 3px 3px 7px rgba(138, 66, 98, 0.14),
-    inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+    inset 2px 2px 4px rgba(196, 148, 166, 0.36),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.94);
   transition: box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
 
@@ -377,8 +388,8 @@
   background: rgba(243, 232, 237, 0.72);
   border-color: rgba(168, 66, 107, 0.35);
   box-shadow:
-    inset 4px 4px 9px rgba(138, 66, 98, 0.18),
-    inset -3px -3px 7px rgba(255, 255, 255, 0.95),
+    inset 2px 2px 4px rgba(196, 148, 166, 0.40),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.95),
     0 0 0 3px rgba(168, 66, 107, 0.16);
 }
 
@@ -399,7 +410,7 @@
 
   .mlp-chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+    gap: 6px;
   }
 
   .mlp-chip {
