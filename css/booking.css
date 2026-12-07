@@ -29,8 +29,8 @@
     inset 2px 2px 4px rgba(196, 148, 166, 0.36),
     inset -2px -2px 4px rgba(255, 255, 255, 0.94);
 
-  --font-display: "Libre Bodoni", serif;
-  --font-body: "Outfit", sans-serif;
+  --font-display: "Gloock", serif;
+  --font-body: "Sniglet", system-ui;
 
   --radius-card: 22px;
   --radius-control: 14px;
@@ -56,6 +56,14 @@ body {
   font-optical-sizing: auto;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+p strong,
+p b,
+strong,
+label {
+  font-weight: 400;
+  color: #e62e8a; /* swap for your exact brand hot pink */
 }
 
 img {
@@ -141,8 +149,8 @@ p,
 
 .field-group label {
   font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-primary);
+  font-weight: 400;
+  color: #e62e8a;
 }
 
 .field-group input[type="date"],
@@ -177,6 +185,13 @@ p,
   box-shadow:
     var(--neu-pressed),
     0 0 0 3px rgba(217, 107, 148, 0.22);
+}
+
+label[for="customer-name"],
+label[for="customer-email"],
+label[for="customer-phone"],
+label[for="event-address"] {
+  color: var(--ink-primary);
 }
 
 .field-hint {
@@ -402,7 +417,7 @@ p,
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-optical-sizing: auto;
-  font-weight: 700;
+  font-weight: 400;
   cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
@@ -516,7 +531,7 @@ p,
 
 .price-row dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--ink-primary);
   text-align: right;
 }
@@ -533,7 +548,8 @@ p,
 
 .subtotal-row dt,
 .subtotal-row dd {
-  font-weight: 700;
+  font-weight: 400;
+  text-decoration: underline;
 }
 
 .deposit-row {
@@ -545,22 +561,80 @@ p,
 
 .deposit-row dt,
 .deposit-row dd {
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-primary);
+  text-decoration: underline;
+}
+
+/* Shared subheading & bullet styling for section-header and policy-box */
+.section-header .section-subtext,
+.policy-box > p {
+  margin: 0.75rem 0 0.4rem;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+.section-header .section-subtext strong,
+.policy-box > p strong {
+  font-weight: 400;
+  color: #e62e8a;
+}
+
+.section-header ul,
+.policy-box ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: clamp(0.9rem, 1.8vw, 1rem);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.section-header li,
+.policy-box li {
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.section-header li::marker,
+.policy-box li::marker {
+  color: #e62e8a;
 }
 
 .policy-box {
-  margin-top: 1.1rem;
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-control);
-  background: var(--surface-tint);
-  border: 1px solid var(--border-soft);
-  font-size: 0.84rem;
-  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: clamp(0.9rem, 1.8vw, 1rem);
+  line-height: 1.55;
+  padding-top: 0.5rem;
 }
 
-.policy-box p {
-  margin: 0 0 0.65rem;
+/* Policy heading ("Booking & Cancellation Policy:") */
+.policy-box > p {
+  margin: 0;
+}
+
+/* Agreement checkbox & label */
+.policy-box .checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  font-size: clamp(0.875rem, 1.6vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.policy-box .checkbox-label input[type="checkbox"] {
+  margin-top: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  accent-color: #e62e8a;
+  cursor: pointer;
 }
 
 .checkbox-label {
