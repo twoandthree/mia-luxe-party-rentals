@@ -557,9 +557,120 @@
           </article>
         </div>
       </section>
+
+      <!-- ============================================================
+           STEP 3: CUSTOMER DETAILS & PRE-TAX / DEPOSIT SUMMARY
+           ============================================================ -->
+      <section class="content-block summary-block" aria-labelledby="summary-heading">
+        <div class="section-header">
+          <h2 id="summary-heading">Your Rental Summary</h2>
+        </div>
+
+        <!-- Customer Contact Fields for Square Invoice & Google Calendar -->
+        <div class="customer-details-grid">
+          <div class="field-group">
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name" name="customer_name" autocomplete="name" required>
+          </div>
+          <div class="field-group">
+            <label for="customer-email">Email Address (for Square Invoice)</label>
+            <input type="email" id="customer-email" name="customer_email" autocomplete="email" required>
+          </div>
+          <div class="field-group">
+            <label for="customer-phone">Phone Number</label>
+            <input type="tel" id="customer-phone" name="customer_phone" autocomplete="tel" required>
+          </div>
+          <div class="field-group">
+            <label for="event-address">Event Street Address (Tucson Area)</label>
+            <input type="text" id="event-address" name="event_address" autocomplete="street-address" required>
+          </div>
+        </div>
+
+        <!-- Dynamic Line-Item List -->
+        <div class="cart-items-box" id="cart-items-container" aria-live="polite">
+          <p class="empty-cart-msg">No items added yet. Tap any rental card above to customize and add it to your cart.</p>
+          <ul class="cart-line-list" id="cart-line-list" hidden></ul>
+        </div>
+
+        <!-- Pricing Breakdown -->
+        <dl class="price-breakdown">
+          <div class="price-row">
+            <dt>Event Duration</dt>
+            <dd id="summary-duration">2 hours (min)</dd>
+          </div>
+          <div class="price-row discount-row" id="mix-match-discount-row" hidden>
+            <dt>Giant Games Mix &amp; Match Savings</dt>
+            <dd id="summary-discount">&minus;$0.00</dd>
+          </div>
+          <div class="price-row subtotal-row">
+            <dt>Estimated Subtotal (Pre-Tax)</dt>
+            <dd id="summary-subtotal">$0.00</dd>
+          </div>
+          <div class="price-row tax-note-row">
+            <dt>Applicable Sales Tax</dt>
+            <dd id="summary-tax-note">Calculated on Square invoice</dd>
+          </div>
+          <div class="price-row deposit-row">
+            <dt>Estimated 30% Deposit Due Today</dt>
+            <dd id="summary-deposit">$0.00</dd>
+          </div>
+          <div class="price-row balance-row">
+            <dt>Remaining Balance (Due on Event Day)</dt>
+            <dd id="summary-balance">$0.00</dd>
+          </div>
+        </dl>
+
+        <!-- Booking Policy Acknowledgment -->
+        <div class="policy-box">
+          <p>
+            <strong>Booking &amp; Cancellation Policy:</strong>
+          </p>
+          <ul>
+            <li>
+              Bookings require at least a 7 day notice 
+            </li>
+            <li>
+              30% deposit via Square to reserve your date 
+            </li>
+            <li>
+              Weekdays are special requests to be approved by Sheila 
+            </li>
+            <li>
+              Refunds will only be accepted within 7 days of deposit 
+            </li>
+            <li>
+              Cancellation after 7 days only qualifies for rescheduling 
+            </li>
+          </ul>
+          <label class="checkbox-label">
+            <input type="checkbox" id="policy-agree" name="policy_agree" required>
+            <span>I understand the 30% deposit, 7-day refund/reschedule policy, and event booking terms.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-book btn-reserve" id="btn-reserve">Reserve &amp; Send Square Invoice</button>
+      </section>
+
     </form>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">Mia Luxe Party Rentals</p>
+        <p class="footer-text">Tucson, AZ &bull; Hosted Slime Bars, Giant Lawn Games &amp; Event Seating</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#story">Our Story</a>
+        <a href="index.html#rentals">Rentals</a>
+        <a href="booking.html">Booking</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/availability-picker.js" defer></script>
+  <script src="js/booking.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
