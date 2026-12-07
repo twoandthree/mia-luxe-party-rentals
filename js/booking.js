@@ -281,8 +281,9 @@
 
   const syncSubmitButtonState = () => {
     const form = document.getElementById("rental-booking-form");
-    const submitBtn = form?.querySelector('button[type="submit"]');
+    const submitBtn = form?.querySelector('button[type="submit"]') || document.getElementById("btn-reserve");
     const addressInput = document.getElementById("event-address");
+    const policyAgree = document.getElementById("policy-agree");
     if (!submitBtn) return;
 
     if (isSubmitting) {
@@ -290,6 +291,7 @@
       return;
     }
 
+    const policyChecked = policyAgree ? Boolean(policyAgree.checked) : true;
     const currentAddr = (addressInput?.value || "").trim();
     const hasValidQuote =
       !isFetchingQuote &&
@@ -299,7 +301,7 @@
       currentAddr.length > 0 &&
       currentAddr === quotedAddress;
 
-    submitBtn.disabled = !hasValidQuote;
+    submitBtn.disabled = !policyChecked || !hasValidQuote;
   };
 
   const renderDeliveryQuoteStatus = () => {
@@ -1012,6 +1014,15 @@
     refreshDeliveryQuote(e.target.value);
   });
 
+  // 6b. Cancellation Policy Checkbox -> Reserve Button State
+  const policyAgree = document.getElementById("policy-agree");
+  policyAgree?.addEventListener("change", () => {
+    syncSubmitButtonState();
+  });
+  window.addEventListener("pageshow", () => {
+    syncSubmitButtonState();
+  });
+
   // 7. Form Submit -> Square Order/Invoice or Special Request via Apps Script
   document.getElementById("rental-booking-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1130,6 +1141,49 @@
       alert(msg);
     }
   });
+
+  // 8. Center Hash Target Vertically in Viewport on Load & Hash Change
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const scrollToHashCenter = (smooth = false) => {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+
+    if (target.matches(".neu-card")) {
+      const trigger = target.querySelector(".neu-card-trigger");
+      const drawer = target.querySelector(".neu-card-drawer");
+      if (trigger && drawer && drawer.hidden) {
+        trigger.setAttribute("aria-expanded", "true");
+        drawer.hidden = false;
+      }
+    }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({
+          behavior: smooth && !prefersReducedMotion ? "smooth" : "auto",
+          block: "center",
+          inline: "nearest",
+        });
+      });
+    });
+  };
+
+  const runInitialHashScroll = () => {
+    scrollToHashCenter(false);
+    setTimeout(() => scrollToHashCenter(false), 120);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runInitialHashScroll, { once: true });
+  } else {
+    runInitialHashScroll();
+  }
+  window.addEventListener("load", () => scrollToHashCenter(false), { once: true });
+  window.addEventListener("hashchange", () => scrollToHashCenter(true));
 
   // Include <script src="js/availability-picker.js" defer></script> and <script src="js/booking.js" defer></script>
   syncSlimeHeadcountUI();

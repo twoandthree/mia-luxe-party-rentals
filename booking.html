@@ -90,7 +90,7 @@
            ============================================================ -->
       <section class="content-block catalog-section" id="slime-bar" aria-labelledby="slime-bar-heading" data-section="slime-bar" data-max-qty="1">
         <div class="section-header">
-          <h2 id="slime-bar-heading">Slime Bar</h2>
+          <h2 id="slime-bar-heading">Slime Cart</h2>
           <!-- <span class="step-badge">Section 1 of 4</span> -->
           
           <p class="section-subtext">Interactive hosted slime station (2-hour base, up to 4 hours max &bull; Limit 1 per event).</p>
@@ -671,40 +671,6 @@
 
   <script src="js/availability-picker.js" defer></script>
   <script src="js/booking.js" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const scrollToHashCenter = (smooth = false) => {
-        const hash = window.location.hash;
-        if (!hash || hash.length < 2) return;
-
-        const target = document.getElementById(hash.slice(1));
-        if (!target) return;
-
-        if (target.matches('.neu-card')) {
-          const trigger = target.querySelector('.neu-card-trigger');
-          const drawer = target.querySelector('.neu-card-drawer');
-          if (trigger && drawer && drawer.hidden) {
-            trigger.setAttribute('aria-expanded', 'true');
-            drawer.hidden = false;
-          }
-        }
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            target.scrollIntoView({
-              behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto',
-              block: 'center',
-              inline: 'nearest'
-            });
-          });
-        });
-      };
-
-      scrollToHashCenter(false);
-      window.addEventListener('hashchange', () => scrollToHashCenter(true));
-    });
-  </script>
 </body>
 </html>
