@@ -301,7 +301,7 @@ label[for="event-address"] {
   background: var(--surface-white);
   box-shadow: var(--neu-raised-sm);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--accent-rose-dark);
 }
 
@@ -464,8 +464,9 @@ label[for="event-address"] {
 }
 
 .section-inclusions .inclusions-label {
-  font-weight: 700;
+  font-weight: 400;
   margin-right: 0.15rem;
+  text-decoration: underline;
 }
 
 .section-inclusions span:not(.inclusions-label) {
