@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="css/availability-picker.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -62,7 +63,6 @@
           <li>
             Must book 7 days in advance, can book as far as 6 months
           </li>
-
         </ul>
       </div>
 
@@ -85,11 +85,10 @@
 
     <!-- Step 2: Rental Catalog Sections -->
     <form id="rental-booking-form" novalidate>
-
       <!-- ============================================================
            SECTION 1: SLIME BAR (Max Quantity: 1)
            ============================================================ -->
-    <section class="content-block catalog-section" aria-labelledby="slime-bar-heading" data-section="slime-bar" data-max-qty="1">
+      <section class="content-block catalog-section" id="slime-bar" aria-labelledby="slime-bar-heading" data-section="slime-bar" data-max-qty="1">
         <div class="section-header">
           <h2 id="slime-bar-heading">Slime Bar</h2>
           <!-- <span class="step-badge">Section 1 of 4</span> -->
@@ -106,7 +105,7 @@
         </div>
 
         <div class="catalog-grid">
-          <article class="neu-card" data-item-key="slime-bar" data-parent-id="DFHQMGX5DHBGPFRVWALZLGE3" data-max-hours="4">
+          <article class="neu-card" id="card-slime-bar" data-item-key="slime-bar" data-parent-id="DFHQMGX5DHBGPFRVWALZLGE3" data-max-hours="4">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-slime-bar">
               <img src="assets/slime-cart-zoom.jpeg" alt="Mia Luxe Slime Bar setup" class="card-thumb">
               <div class="card-summary">
@@ -184,11 +183,10 @@
         </div>
       </section>
 
-
       <!-- ============================================================
            SECTION 2: NERF BATTLE STATION (Max Quantity: 1)
            ============================================================ -->
-      <section class="content-block catalog-section" aria-labelledby="nerf-station-heading" data-section="nerf-battle-station" data-max-qty="1">
+      <section class="content-block catalog-section" id="nerf-battle-station" aria-labelledby="nerf-station-heading" data-section="nerf-battle-station" data-max-qty="1">
         <div class="section-header">
           <!-- <span class="step-badge">Section 2 of 4</span> -->
           <h2 id="nerf-station-heading">Nerf Battle Station</h2>
@@ -203,7 +201,7 @@
         </div>
 
         <div class="catalog-grid">
-          <article class="neu-card" data-item-key="nerf-battle-station" data-parent-id="GBRCI3AG6FPWICJVCKBKBASG" data-max-hours="4">
+          <article class="neu-card" id="card-nerf-battle-station" data-item-key="nerf-battle-station" data-parent-id="GBRCI3AG6FPWICJVCKBKBASG" data-max-hours="4">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-nerf-battle-station">
               <img src="assets/neft-battle.webp" alt="Mia Luxe Nerf Battle Station setup" class="card-thumb">
               <div class="card-summary">
@@ -264,11 +262,13 @@
           </article>
         </div>
       </section>
-<!-- ============================================================
+
+      <!-- ============================================================
            SECTION 2: GIANT GAMES (4 Games &bull; Mix & Match Eligible)
            ============================================================ -->
       <section
         class="content-block catalog-section"
+        id="giant-games"
         aria-labelledby="giant-games-heading"
         data-section="giant-games"
         data-discount-id="YFY2HJVBD2DDLYZP4ESIEFK6"
@@ -303,7 +303,7 @@
 
         <div class="catalog-grid">
           <!-- Giant Connect 4 -->
-          <article class="neu-card" data-item-key="giant-connect-4" data-giant-game="true" data-parent-id="4VGLVX6YQRPDDNDGNTC2P3EH" data-item-id="HTGV4RI3X66ZD2LVFLEFRP5F" data-base-price="35.00" data-max-hours="4">
+          <article class="neu-card" id="card-giant-connect-4" data-item-key="giant-connect-4" data-giant-game="true" data-parent-id="4VGLVX6YQRPDDNDGNTC2P3EH" data-item-id="HTGV4RI3X66ZD2LVFLEFRP5F" data-base-price="35.00" data-max-hours="4">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-giant-connect-4">
               <img src="assets/giant-connect-four.png" alt="Giant Connect 4 yard game" class="card-thumb">
               <div class="card-summary">
@@ -336,7 +336,7 @@
           </article>
 
           <!-- Corn Hole -->
-          <article class="neu-card" data-item-key="corn-hole" data-giant-game="true" data-parent-id="ETFZLMMHVLEYPKVYUOZ32PLB" data-item-id="V4IOQW3QX56YX4VS6W2JUNTJ" data-base-price="35.00" data-max-hours="4">
+          <article class="neu-card" id="card-corn-hole" data-item-key="corn-hole" data-giant-game="true" data-parent-id="ETFZLMMHVLEYPKVYUOZ32PLB" data-item-id="V4IOQW3QX56YX4VS6W2JUNTJ" data-base-price="35.00" data-max-hours="4">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-corn-hole">
               <img src="assets/giant-cornhole.avif" alt="Corn Hole boards and bean bags" class="card-thumb">
               <div class="card-summary">
@@ -369,7 +369,7 @@
           </article>
 
           <!-- Basket Pong -->
-          <article class="neu-card" data-item-key="basket-pong" data-giant-game="true" data-parent-id="65PPEIHUBOWMBJJIRYNVQPO6" data-item-id="XRPTM3A5BK5WSEYXIGTAKECW" data-base-price="25.00" data-max-hours="4">
+          <article class="neu-card" id="card-basket-pong" data-item-key="basket-pong" data-giant-game="true" data-parent-id="65PPEIHUBOWMBJJIRYNVQPO6" data-item-id="XRPTM3A5BK5WSEYXIGTAKECW" data-base-price="25.00" data-max-hours="4">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-basket-pong">
               <img src="assets/basketpong.avif" alt="Giant Basket Pong game set" class="card-thumb">
               <div class="card-summary">
@@ -402,7 +402,7 @@
           </article>
 
           <!-- Giant Jenga -->
-          <article class="neu-card" data-item-key="giant-jenga" data-giant-game="true" data-parent-id="P3WDFSUL7OPQBEPDAV6KLRNX" data-item-id="SHDOKUZTPC3SMQEQASRLKOFW" data-base-price="25.00" data-max-hours="4">
+          <article class="neu-card" id="card-giant-jenga" data-item-key="giant-jenga" data-giant-game="true" data-parent-id="P3WDFSUL7OPQBEPDAV6KLRNX" data-item-id="SHDOKUZTPC3SMQEQASRLKOFW" data-base-price="25.00" data-max-hours="4">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-giant-jenga">
               <img src="assets/giant-jenga.webp" alt="Giant wooden stacking Jenga blocks" class="card-thumb">
               <div class="card-summary">
@@ -436,10 +436,10 @@
         </div>
       </section>
 
-<!-- ============================================================
+      <!-- ============================================================
            SECTION 3: TABLES (Max 5 Tables)
            ============================================================ -->
-      <section class="content-block catalog-section" aria-labelledby="tables-heading" data-section="tables" data-max-tables="5">
+      <section class="content-block catalog-section" id="tables" aria-labelledby="tables-heading" data-section="tables" data-max-tables="5">
         <div class="section-header">
           <!-- <span class="step-badge">Section 3 of 4</span> -->
           <h2 id="tables-heading">Tables</h2>
@@ -449,7 +449,7 @@
         </div>
 
         <div class="catalog-grid">
-          <article class="neu-card" data-item-key="foldable-table" data-parent-id="VCTHI5R6DV2PRQCFJQXQRRLF" data-item-id="7BUWA5SC55ATHPKATLGGPZPN" data-base-price="12.00" data-max-hours="6">
+          <article class="neu-card" id="card-foldable-table" data-item-key="foldable-table" data-parent-id="VCTHI5R6DV2PRQCFJQXQRRLF" data-item-id="7BUWA5SC55ATHPKATLGGPZPN" data-base-price="12.00" data-max-hours="6">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-foldable-table">
               <img src="assets/almond-foldable-table.avif" alt="Almond Color Foldable Table" class="card-thumb">
               <div class="card-summary">
@@ -500,7 +500,7 @@
       <!-- ============================================================
            SECTION 4: CHAIRS (Max 40 Chairs)
            ============================================================ -->
-      <section class="content-block catalog-section" aria-labelledby="chairs-heading" data-section="chairs" data-max-chairs="40">
+      <section class="content-block catalog-section" id="chairs" aria-labelledby="chairs-heading" data-section="chairs" data-max-chairs="40">
         <div class="section-header">
           <!-- <span class="step-badge">Section 4 of 4</span> -->
           <h2 id="chairs-heading">Chairs</h2>
@@ -510,7 +510,7 @@
         </div>
 
         <div class="catalog-grid">
-          <article class="neu-card" data-item-key="foldable-chair" data-parent-id="SI6APWSOYPGBLK46QOEIQTBV" data-item-id="7N7QNARRS2ASZWPFPCY3VONV" data-base-price="1.75" data-max-hours="6">
+          <article class="neu-card" id="card-foldable-chair" data-item-key="foldable-chair" data-parent-id="SI6APWSOYPGBLK46QOEIQTBV" data-item-id="7N7QNARRS2ASZWPFPCY3VONV" data-base-price="1.75" data-max-hours="6">
             <button type="button" class="neu-card-trigger" aria-expanded="false" aria-controls="drawer-foldable-chair">
               <img src="assets/white-foldable-chairs.avif" alt="White Foldable Chair" class="card-thumb">
               <div class="card-summary">
@@ -557,119 +557,43 @@
           </article>
         </div>
       </section>
-
-      <!-- ============================================================
-           STEP 3: CUSTOMER DETAILS & PRE-TAX / DEPOSIT SUMMARY
-           ============================================================ -->
-      <section class="content-block summary-block" aria-labelledby="summary-heading">
-        <div class="section-header">
-          <h2 id="summary-heading">Your Rental Summary</h2>
-        </div>
-
-        <!-- Customer Contact Fields for Square Invoice & Google Calendar -->
-        <div class="customer-details-grid">
-          <div class="field-group">
-            <label for="customer-name">Full Name</label>
-            <input type="text" id="customer-name" name="customer_name" autocomplete="name" required>
-          </div>
-          <div class="field-group">
-            <label for="customer-email">Email Address (for Square Invoice)</label>
-            <input type="email" id="customer-email" name="customer_email" autocomplete="email" required>
-          </div>
-          <div class="field-group">
-            <label for="customer-phone">Phone Number</label>
-            <input type="tel" id="customer-phone" name="customer_phone" autocomplete="tel" required>
-          </div>
-          <div class="field-group">
-            <label for="event-address">Event Street Address (Tucson Area)</label>
-            <input type="text" id="event-address" name="event_address" autocomplete="street-address" required>
-          </div>
-        </div>
-
-        <!-- Dynamic Line-Item List -->
-        <div class="cart-items-box" id="cart-items-container" aria-live="polite">
-          <p class="empty-cart-msg">No items added yet. Tap any rental card above to customize and add it to your cart.</p>
-          <ul class="cart-line-list" id="cart-line-list" hidden></ul>
-        </div>
-
-        <!-- Pricing Breakdown -->
-        <dl class="price-breakdown">
-          <div class="price-row">
-            <dt>Event Duration</dt>
-            <dd id="summary-duration">2 hours (min)</dd>
-          </div>
-          <div class="price-row discount-row" id="mix-match-discount-row" hidden>
-            <dt>Giant Games Mix &amp; Match Savings</dt>
-            <dd id="summary-discount">&minus;$0.00</dd>
-          </div>
-          <div class="price-row subtotal-row">
-            <dt>Estimated Subtotal (Pre-Tax)</dt>
-            <dd id="summary-subtotal">$0.00</dd>
-          </div>
-          <div class="price-row tax-note-row">
-            <dt>Applicable Sales Tax</dt>
-            <dd id="summary-tax-note">Calculated on Square invoice</dd>
-          </div>
-          <div class="price-row deposit-row">
-            <dt>Estimated 30% Deposit Due Today</dt>
-            <dd id="summary-deposit">$0.00</dd>
-          </div>
-          <div class="price-row balance-row">
-            <dt>Remaining Balance (Due on Event Day)</dt>
-            <dd id="summary-balance">$0.00</dd>
-          </div>
-        </dl>
-
-        <!-- Booking Policy Acknowledgment -->
-        <div class="policy-box">
-          <p>
-            <strong>Booking &amp; Cancellation Policy:</strong>
-          </p>
-            <ul>
-              <li>
-                Bookings require at least a 7 day notice 
-              </li>
-              <li>
-                30% deposit via Square to reserve your date 
-              </li>
-              <li>
-                Weekdays are special requests to be approved by Sheila 
-              </li>
-              <li>
-                Refunds will only be accepted within 7 days of deposit 
-              </li>
-              <li>
-                Cancellation after 7 days only qualifies for rescheduling 
-              </li>
-            </ul>
-          <label class="checkbox-label">
-            <input type="checkbox" id="policy-agree" name="policy_agree" required>
-            <span>I understand the 30% deposit, 7-day refund/reschedule policy, and event booking terms.</span>
-          </label>
-        </div>
-
-        <button type="submit" class="btn-book btn-reserve" id="btn-reserve">Reserve &amp; Send Square Invoice</button>
-      </section>
-
     </form>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <p class="footer-title">Mia Luxe Party Rentals</p>
-        <p class="footer-text">Tucson, AZ &bull; Hosted Slime Bars, Giant Lawn Games &amp; Event Seating</p>
-      </div>
-      <nav class="footer-nav" aria-label="Footer Navigation">
-        <a href="index.html#about">About Us</a>
-        <a href="index.html#story">Our Story</a>
-        <a href="index.html#rentals">Rentals</a>
-        <a href="booking.html">Booking</a>
-      </nav>
-    </div>
-  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <script src="js/availability-picker.js" defer></script>
-  <script src="js/booking.js" defer></script>
+      const scrollToHashCenter = (smooth = false) => {
+        const hash = window.location.hash;
+        if (!hash || hash.length < 2) return;
+
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+
+        if (target.matches('.neu-card')) {
+          const trigger = target.querySelector('.neu-card-trigger');
+          const drawer = target.querySelector('.neu-card-drawer');
+          if (trigger && drawer && drawer.hidden) {
+            trigger.setAttribute('aria-expanded', 'true');
+            drawer.hidden = false;
+          }
+        }
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            target.scrollIntoView({
+              behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto',
+              block: 'center',
+              inline: 'nearest'
+            });
+          });
+        });
+      };
+
+      scrollToHashCenter(false);
+      window.addEventListener('hashchange', () => scrollToHashCenter(true));
+    });
+  </script>
 </body>
 </html>
