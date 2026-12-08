@@ -282,6 +282,7 @@ label[for="event-address"] {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
+  padding-top: .5rem;
 }
 
 .card-title-row h3 {
@@ -333,11 +334,14 @@ label[for="event-address"] {
   background: var(--surface-white);
   box-shadow: var(--neu-raised-sm);
   color: var(--ink-muted);
-  font-size: 0.8rem;
+}
+
+.card-chevron svg {
+  display: block;
   transition: transform var(--transition-fast);
 }
 
-.neu-card-trigger[aria-expanded="true"] .card-chevron {
+.neu-card-trigger[aria-expanded="true"] .card-chevron svg {
   transform: rotate(180deg);
 }
 
